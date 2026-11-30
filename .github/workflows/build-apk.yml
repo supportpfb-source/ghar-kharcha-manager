@@ -10,24 +10,197 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Sync Web Assets
+
+      - name: Prepare Android Project
         run: |
-          mkdir -p android-app/app/src/main/assets/www
-          cp index.html manifest.json icon-192.png icon-512.png android-app/app/src/main/assets/www/
+          mkdir -p android-build/app/src/main/assets/www
+          mkdir -p android-build/app/src/main/res/mipmap-xxxhdpi
+          mkdir -p android-build/app/src/main/res/values
+          mkdir -p android-build/app/src/main/java/com/jiksanisolutions/gharkharcha
+
+          cp index.html manifest.json icon-192.png icon-512.png android-build/app/src/main/assets/www/
+          cp icon-192.png android-build/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          if [ -n "$ANDROID_HOME" ]; then echo "sdk.dir=$ANDROID_HOME" > android-build/local.properties; fi
+
+          cat <<'EOF' > android-build/settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "GharKharchaManager"
+          include ':app'
+          EOF
+
+          cat <<'EOF' > android-build/build.gradle
+          plugins {
+              id 'com.android.application' version '8.2.2' apply false
+          }
+          EOF
+
+          cat <<'EOF' > android-build/gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          EOF
+
+          cat <<'EOF' > android-build/app/build.gradle
+          plugins {
+              id 'com.android.application'
+          }
+          android {
+              namespace 'com.jiksanisolutions.gharkharcha'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.jiksanisolutions.gharkharcha"
+                  minSdk 23
+                  targetSdk 34
+                  versionCode 1
+                  versionName "2.0"
+              }
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                  }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          dependencies {
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+          }
+          EOF
+
+          cat <<'EOF' > android-build/app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <application
+                  android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:label="@string/app_name"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+                  android:usesCleartextTraffic="true">
+                  <activity
+                      android:name=".MainActivity"
+                      android:configChanges="orientation|screenSize|keyboardHidden|locale"
+                      android:exported="true"
+                      android:windowSoftInputMode="adjustResize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat <<'EOF' > android-build/app/src/main/res/values/strings.xml
+          <resources>
+              <string name="app_name">Ghar Kharcha Manager</string>
+              <string name="developer_name">Jiksani Solutions - Muhammad Asim Raza (03041291775)</string>
+          </resources>
+          EOF
+
+          cat <<'EOF' > android-build/app/src/main/java/com/jiksanisolutions/gharkharcha/MainActivity.java
+          package com.jiksanisolutions.gharkharcha;
+
+          import android.annotation.SuppressLint;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.view.Window;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import androidx.activity.OnBackPressedCallback;
+          import androidx.appcompat.app.AppCompatActivity;
+
+          public class MainActivity extends AppCompatActivity {
+              private WebView webView;
+
+              @SuppressLint("SetJavaScriptEnabled")
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  Window window = getWindow();
+                  window.setStatusBarColor(Color.parseColor("#0F7B5F"));
+
+                  webView = new WebView(this);
+                  setContentView(webView);
+
+                  WebSettings settings = webView.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setDatabaseEnabled(true);
+                  settings.setAllowFileAccess(true);
+                  settings.setAllowContentAccess(true);
+                  settings.setSupportZoom(false);
+
+                  webView.setWebChromeClient(new WebChromeClient());
+                  webView.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                          Uri uri = request.getUrl();
+                          String scheme = uri.getScheme();
+                          if ("tel".equals(scheme) || "mailto".equals(scheme) || "whatsapp".equals(scheme)
+                                  || (uri.getHost() != null && uri.getHost().contains("wa.me"))) {
+                              startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                              return true;
+                          }
+                          return false;
+                      }
+                  });
+
+                  webView.loadUrl("file:///android_asset/www/index.html");
+
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                      @Override
+                      public void handleOnBackPressed() {
+                          if (webView.canGoBack()) {
+                              webView.goBack();
+                          } else {
+                              finish();
+                          }
+                      }
+                  });
+              }
+          }
+          EOF
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.5'
+
       - name: Build Debug APK
-        working-directory: android-app
+        working-directory: android-build
         run: gradle assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ghar-kharcha-manager-apk
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: android-build/app/build/outputs/apk/debug/app-debug.apk
