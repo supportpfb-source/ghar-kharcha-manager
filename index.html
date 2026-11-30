@@ -31,79 +31,89 @@
   --rd:#ff7676;--rd2:#3a1f1f;--am:#fbbf24;--am2:#3a2c10;--bd:#27332d;--sh:none;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:clamp(13.5px,3.6vw,16.5px)}
 body{
   margin:0;background:var(--bg);color:var(--tx);
-  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Nastaliq Urdu",Tahoma,sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Nastaliq Urdu",Tahoma,sans-serif;
+  font-size:1rem;line-height:1.45;
   padding-bottom:94px;
 }
-[dir="rtl"] body{font-size:16px;line-height:1.65}
+[dir="rtl"] body{font-size:1rem;line-height:1.65}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pr);z-index:10}
 header{
   position:sticky;top:env(safe-area-inset-top,0px);background:var(--pr);color:#fff;
-  padding:8px 10px;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:8px clamp(6px,2vw,12px);z-index:8;display:flex;align-items:center;justify-content:space-between;gap:4px;
   box-shadow:0 2px 8px rgba(0,0,0,.12);
 }
-.h-nav{display:flex;align-items:center;gap:4px;min-width:0}
-.h-nav b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-nav{display:flex;align-items:center;gap:3px;min-width:0}
+.h-nav b{font-size:clamp(12.5px,3.6vw,15.5px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-btn{
   background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:18px;
-  height:34px;padding:0 10px;font:600 13px inherit;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;
+  height:clamp(30px,8vw,35px);padding:0 clamp(7px,2.2vw,11px);font:600 clamp(11px,3vw,13px) inherit;
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;
 }
-.h-btn.sq{width:34px;padding:0;justify-content:center;border-radius:50%;font-size:15px}
+.h-btn.sq{width:clamp(30px,8vw,35px);padding:0;justify-content:center;border-radius:50%;font-size:clamp(13px,3.6vw,15px)}
 [dir="rtl"] .flip-rtl{transform:scaleX(-1)}
 .h-btn:active{transform:scale(.95)}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#9ca3af}
 .dot.ok{background:#4ade80}.dot.busy{background:#fbbf24}.dot.err{background:#f87171}
 
-main{max-width:660px;margin:0 auto;padding:12px}
-.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--bd)}
+main{max-width:660px;margin:0 auto;padding:clamp(9px,2.8vw,14px)}
+.card{background:var(--card);border-radius:18px;padding:clamp(11px,3.4vw,15px);margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--bd)}
 .hero{background:linear-gradient(135deg,var(--pr),#0b5a47);color:#fff;border:0}
-.hero .mu{color:rgba(255,255,255,.84)}
-.big{font-size:30px;font-weight:800;line-height:1.15}
-.mu{color:var(--mu);font-size:13px}
-.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero .mu{color:rgba(255,255,255,.86)}
+.big{font-size:clamp(22px,6.8vw,31px);font-weight:800;line-height:1.15}
+.mu{color:var(--mu);font-size:clamp(11.5px,3.1vw,13.5px)}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .pill{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 10px}
-.pill b{display:block;font-size:16px}
-h3{margin:2px 0 10px;font-size:16px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.tile{border:1px solid var(--bd);background:var(--card);border-radius:16px;padding:11px 4px;text-align:center;font:inherit;color:var(--tx);box-shadow:var(--sh);cursor:pointer}
+.pill b{display:block;font-size:clamp(14px,3.9vw,16.5px)}
+h3{margin:2px 0 10px;font-size:clamp(14.5px,4vw,16.5px)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,2.2vw,10px)}
+.tile{border:1px solid var(--bd);background:var(--card);border-radius:16px;padding:clamp(8px,2.6vw,12px) 4px;text-align:center;font:inherit;color:var(--tx);box-shadow:var(--sh);cursor:pointer}
 .tile:active{transform:scale(.96)}
-.tile .ic{display:flex;width:44px;height:44px;border-radius:14px;align-items:center;justify-content:center;font-size:22px;margin:0 auto 5px}
-.tile b{display:block;font-size:12.5px;line-height:1.25}.tile span{font-size:11.5px;color:var(--mu)}
-.item{display:flex;gap:11px;align-items:center;padding:11px 0;border-top:1px solid var(--bd)}
+.tile .ic{display:flex;width:clamp(36px,10vw,45px);height:clamp(36px,10vw,45px);border-radius:13px;align-items:center;justify-content:center;font-size:clamp(18px,5vw,22px);margin:0 auto 5px}
+.tile b{display:block;font-size:clamp(11px,3.1vw,13px);line-height:1.25}.tile span{font-size:clamp(10.5px,2.8vw,12px);color:var(--mu)}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}
 .item:first-child{border-top:0}
-.item .ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
-.item .m{flex:1;min-width:0}.item .m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.amt{font-weight:700;white-space:nowrap}
+.item .ic{flex:none;width:clamp(35px,9.5vw,41px);height:clamp(35px,9.5vw,41px);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:clamp(17px,4.6vw,20px)}
+.item .m{flex:1;min-width:0}.item .m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(13.5px,3.7vw,15.5px)}
+.amt{font-weight:700;white-space:nowrap;font-size:clamp(13.5px,3.7vw,15.5px)}
 .up{color:var(--rd)}.dn{color:var(--pr)}.warn{color:var(--am)}
 .chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 11px;font:inherit;font-size:clamp(12px,3.3vw,13.5px);cursor:pointer}
 .chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
-.tag{display:inline-block;background:var(--pr2);color:var(--pr);border-radius:8px;padding:1px 7px;font-size:11.5px;margin-inline-end:4px;font-weight:600}
+.tag{display:inline-block;background:var(--pr2);color:var(--pr);border-radius:8px;padding:1px 6px;font-size:clamp(10.5px,2.8vw,12px);margin-inline-end:4px;font-weight:600}
 .tag.rd{background:var(--rd2);color:var(--rd)}
 .tag.am{background:var(--am2);color:var(--am)}
 .tag.nt{background:var(--bg);color:var(--mu);border:1px solid var(--bd)}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:7}
-nav button{flex:1;border:0;background:none;color:var(--mu);padding:7px 2px 6px;font:inherit;font-size:11.5px;cursor:pointer;position:relative}
-nav button span{display:block;font-size:20px;line-height:1.2}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:7px 2px 6px;font:inherit;font-size:clamp(10px,2.8vw,12px);cursor:pointer;position:relative}
+nav button span{display:block;font-size:clamp(18px,5vw,21px);line-height:1.2}
 nav button.on{color:var(--pr);font-weight:700}
 nav button .bdg{position:absolute;top:4px;inset-inline-end:calc(50% - 20px);background:var(--rd);color:#fff;border-radius:10px;padding:0 5px;font-size:10px;font-weight:700;line-height:16px}
-.fab{position:fixed;inset-inline-end:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));height:50px;padding:0 18px;border-radius:25px;border:0;background:var(--pr);color:#fff;font:700 15px inherit;box-shadow:0 4px 14px rgba(0,0,0,.28);z-index:7;cursor:pointer}
-.btn{border:0;background:var(--pr);color:#fff;border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer}
+.fab{position:fixed;inset-inline-end:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));height:clamp(44px,11vw,52px);padding:0 clamp(14px,4vw,20px);border-radius:26px;border:0;background:var(--pr);color:#fff;font:700 clamp(13px,3.6vw,15.5px) inherit;box-shadow:0 4px 14px rgba(0,0,0,.28);z-index:7;cursor:pointer}
+.btn{border:0;background:var(--pr);color:#fff;border-radius:12px;padding:clamp(9px,2.7vw,12px) clamp(11px,3.4vw,15px);font:inherit;font-size:clamp(13px,3.6vw,15px);font-weight:700;cursor:pointer}
 .btn:active{transform:scale(.98)}
 .btn.g{background:var(--pr2);color:var(--pr)}.btn.d{background:var(--rd2);color:var(--rd)}.btn.a{background:var(--am2);color:var(--am)}
-.btn.w{width:100%;font-size:16px;padding:13px}
-.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);width:100%;max-width:660px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
-label{display:block;font-size:13px;color:var(--mu);margin:11px 0 4px}
-.sheet input,.sheet select,.sheet textarea,.search-in{width:100%;padding:11px 12px;border:1.5px solid var(--bd);border-radius:12px;font:inherit;background:var(--bg);color:var(--tx)}
+.btn.w{width:100%;font-size:clamp(14px,3.9vw,16px);padding:clamp(11px,3.2vw,14px)}
+.btn.sm{padding:6px 10px;font-size:clamp(11.5px,3.1vw,13px);border-radius:9px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:660px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:clamp(13px,3.8vw,18px);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+label{display:block;font-size:clamp(12px,3.2vw,13.5px);color:var(--mu);margin:10px 0 4px}
+.sheet input,.sheet select,.sheet textarea,.search-in{width:100%;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;font:inherit;font-size:clamp(14px,3.8vw,16px);background:var(--bg);color:var(--tx)}
 .sheet input:focus,.sheet select:focus,.sheet textarea:focus,.search-in:focus{outline:0;border-color:var(--pr)}
-.total{background:var(--pr2);color:var(--pr);border-radius:12px;padding:11px;text-align:center;font-weight:800;font-size:19px;margin-top:12px}
+.total{background:var(--pr2);color:var(--pr);border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:clamp(16px,4.5vw,19.5px);margin-top:12px}
+.trial-bar{background:var(--pr2);border:1px solid var(--pr);color:var(--tx);border-radius:14px;padding:9px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.trial-bar.warn-b{background:var(--rd2);border-color:var(--rd)}
+.pay-box{background:var(--pr2);border:1.5px dashed var(--pr);border-radius:16px;padding:13px;margin:10px 0}
+.ep-num{font:800 clamp(17px,4.8vw,21px)/1.3 ui-monospace,monospace;letter-spacing:.5px;color:var(--pr)}
+@media(max-width:360px){
+  .st-b{padding:5px 6px;font-size:11px}
+  .h-btn{padding:0 7px}
+}
 .bar{height:8px;background:var(--bd);border-radius:5px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;border-radius:5px}
 .empty{text-align:center;color:var(--mu);padding:24px 10px}
 .seg{display:flex;gap:8px;margin-bottom:12px}.seg .btn{flex:1;padding:10px 6px}
@@ -283,6 +293,28 @@ en:{
   installGuideIos:'iPhone (Safari): Tap Share (⬆) → "Add to Home Screen".',
   callBtn:'📞 Call',
   waBtn:'💬 WhatsApp',
+  trialBanner:'⏳ Free Trial: {d} day(s) left · Upgrade (Rs 1,000/yr)',
+  proBadge:'✅ Pro License Active · Valid till {date}',
+  licExpiredBanner:'🔒 Free Trial / License Expired — Upgrade Now',
+  licTitle:'🔑 License & Annual Upgrade',
+  licLockedTitle:'🔒 License Required — Upgrade App',
+  licLockedSub:'Your 10-day free trial / annual validity has expired. Please upgrade for Rs 1,000 per year to continue.',
+  licTrialSub:'You are using the 10-day free trial ({d} day(s) left). Upgrade anytime for Rs 1,000/year.',
+  licProSub:'Thank you! Your annual license is active until {date} ({d} days left).',
+  planLbl:'Annual License: Rs 1,000 / Year',
+  epTitle:'💚 Pay via EasyPaisa',
+  epAccLbl:'EasyPaisa Account:',
+  epNameLbl:'Account Title:',
+  copyEp:'📋 Copy',
+  epCopied:'EasyPaisa number 03041291775 copied!',
+  devIdLbl:'Your Device ID:',
+  sendPayWa:'💬 Send Payment Proof & Device ID on WhatsApp',
+  enterKeyLbl:'Enter License Key',
+  keyPh:'JS-GK...-YYYYMMDD-XXXXXXXX',
+  activateBtn:'🔓 Activate License',
+  keyActivated:'🎉 License activated! Valid until {date}',
+  keyInvalid:'❌ Invalid or expired License Key for this Device ID.',
+  licBtn:'🔑 License / Upgrade',
   cat:{
     grocery:{n:'Grocery',ph:'e.g. Chawal, Atta, Cheeni'},
     veg:{n:'Vegetables',ph:'e.g. Aloo, Pyaz, Tamatar'},
@@ -423,6 +455,28 @@ ro:{
   installGuideIos:'iPhone (Safari): Share (⬆) → "Add to Home Screen" par tap karein.',
   callBtn:'📞 Call',
   waBtn:'💬 WhatsApp',
+  trialBanner:'⏳ Free Trial: {d} din baqi hain · Upgrade (Rs 1,000/Saal)',
+  proBadge:'✅ Pro License Active · {date} tak valid',
+  licExpiredBanner:'🔒 Free Trial / License Khatam — Upgrade Karein',
+  licTitle:'🔑 License & Annual Upgrade',
+  licLockedTitle:'🔒 License Zaroori Hai — App Upgrade Karein',
+  licLockedSub:'Aap ka 10 din ka free trial / saalana muddat khatam ho gayi hai. App jari rakhne ke liye Rs 1,000/saal par upgrade karein.',
+  licTrialSub:'Aap 10 din ke free trial par hain ({d} din baqi). Kisi bhi waqt Rs 1,000/saal mein upgrade karein.',
+  licProSub:'Shukriya! Aap ka saalana license {date} tak active hai ({d} din baqi).',
+  planLbl:'Saalana License: Rs 1,000 / Year',
+  epTitle:'💚 EasyPaisa par Payment Bhejein',
+  epAccLbl:'EasyPaisa Account:',
+  epNameLbl:'Account Naam:',
+  copyEp:'📋 Copy',
+  epCopied:'EasyPaisa number 03041291775 copy ho gaya!',
+  devIdLbl:'Aap ki Device ID:',
+  sendPayWa:'💬 Payment Screenshot & Device ID WhatsApp karein',
+  enterKeyLbl:'License Key Likhein',
+  keyPh:'JS-GK...-YYYYMMDD-XXXXXXXX',
+  activateBtn:'🔓 License Activate Karein',
+  keyActivated:'🎉 License activate ho gaya! Valid till {date}',
+  keyInvalid:'❌ Yeh License Key is Device ID ke liye ghalat ya expire hai.',
+  licBtn:'🔑 License / Upgrade',
   cat:{
     grocery:{n:'Grocery',ph:'Jaise: Chawal, Atta, Cheeni'},
     veg:{n:'Vegetables',ph:'Jaise: Aloo, Pyaz, Tamatar'},
@@ -563,6 +617,28 @@ ur:{
   installGuideIos:'آئی فون (Safari): شیئر (⬆) → "Add to Home Screen" دبائیں۔',
   callBtn:'📞 کال کریں',
   waBtn:'💬 واٹس ایپ',
+  trialBanner:'⏳ مفت ٹرائل: {d} دن باقی ہیں · اپ گریڈ (1,000 روپے/سال)',
+  proBadge:'✅ لائسنس فعال ہے · {date} تک قابلِ استعمال',
+  licExpiredBanner:'🔒 مفت ٹرائل / لائسنس ختم — اپ گریڈ کریں',
+  licTitle:'🔑 لائسنس اور سالانہ اپ گریڈ',
+  licLockedTitle:'🔒 لائسنس درکار ہے — ایپ اپ گریڈ کریں',
+  licLockedSub:'آپ کا ۱۰ دن کا مفت ٹرائل / سالانہ مدت ختم ہو گئی ہے۔ ایپ جاری رکھنے کے لیے ۱,۰۰۰ روپے سالانہ میں اپ گریڈ کریں۔',
+  licTrialSub:'آپ ۱۰ دن کے مفت ٹرائل پر ہیں ({d} دن باقی)۔ کسی بھی وقت ۱,۰۰۰ روپے/سال میں اپ گریڈ کریں۔',
+  licProSub:'شکریہ! آپ کا سالانہ لائسنس {date} تک فعال ہے ({d} دن باقی)۔',
+  planLbl:'سالانہ لائسنس: ۱,۰۰۰ روپے / سال',
+  epTitle:'💚 ایزی پیسہ (EasyPaisa) پر ادائیگی کریں',
+  epAccLbl:'ایزی پیسہ اکاؤنٹ:',
+  epNameLbl:'اکاؤنٹ کا نام:',
+  copyEp:'📋 کاپی',
+  epCopied:'ایزی پیسہ نمبر 03041291775 کاپی ہو گیا!',
+  devIdLbl:'آپ کی ڈیوائس آئی ڈی:',
+  sendPayWa:'💬 ادائیگی کا اسکرین شاٹ اور ڈیوائس آئی ڈی واٹس ایپ کریں',
+  enterKeyLbl:'لائسنس کی (License Key) درج کریں',
+  keyPh:'JS-GK...-YYYYMMDD-XXXXXXXX',
+  activateBtn:'🔓 لائسنس فعال کریں',
+  keyActivated:'🎉 لائسنس فعال ہو گیا! {date} تک کارآمد',
+  keyInvalid:'❌ یہ لائسنس کی اس ڈیوائس کے لیے غلط یا ختم ہو چکی ہے۔',
+  licBtn:'🔑 لائسنس / اپ گریڈ',
   cat:{
     grocery:{n:'گروسری / راشن',ph:'مثلاً چاول، آٹا، چینی'},
     veg:{n:'سبزیاں',ph:'مثلاً آلو، پیاز، ٹماٹر'},
@@ -665,6 +741,76 @@ function save(skipPush){
   if(!skipPush)schedulePush();
 }
 save(true);saveDev();
+
+// ---------- LICENSE & 10-DAY FREE TRIAL ENGINE ----------
+const TRIAL_DAYS=10;
+const LIC_SALT='JKS#Asim@2026#GKM';
+let LIC={devId:'',installAt:0,key:''};
+
+function hashSig(str){
+  let h1=0x811c9dc5, h2=0x9e3779b9;
+  for(let i=0;i<str.length;i++){
+    const c=str.charCodeAt(i);
+    h1^=c; h1=Math.imul(h1,0x01000193);
+    h2^=(c+i*17); h2=Math.imul(h2,0x85ebca6b);
+  }
+  const a=(h1>>>0).toString(16).toUpperCase().padStart(8,'0');
+  const b=(h2>>>0).toString(16).toUpperCase().padStart(8,'0');
+  return (a.slice(0,4)+b.slice(4,8));
+}
+
+function makeDevId(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out='GK';
+  for(let i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+
+function loadLic(){
+  try{
+    const d=JSON.parse(localStorage.getItem('gk_lic')||'{}');
+    LIC=Object.assign({devId:'',installAt:0,key:''},d);
+  }catch(e){}
+  if(!LIC.devId)LIC.devId=makeDevId();
+  if(!LIC.installAt)LIC.installAt=Date.now();
+  saveLic();
+}
+function saveLic(){try{localStorage.setItem('gk_lic',JSON.stringify(LIC))}catch(e){}}
+loadLic();
+
+function ymdToday(){
+  const d=new Date();
+  return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+}
+function fmtYmd(y){return y&&y.length===8?`${y.slice(0,4)}-${y.slice(4,6)}-${y.slice(6,8)}`:y}
+
+function verifyLicenseKey(rawKey,myDevId){
+  const parts=String(rawKey||'').trim().toUpperCase().split('-');
+  if(parts.length!==4)return{ok:false};
+  const[pfx,target,expYmd,sig]=parts;
+  if(pfx!=='JS')return{ok:false};
+  if(target!==myDevId&&target!=='ANY')return{ok:false};
+  if(!/^\d{8}$/.test(expYmd))return{ok:false};
+  if(sig!==hashSig(LIC_SALT+'|'+target+'|'+expYmd))return{ok:false};
+  if(expYmd<ymdToday())return{ok:false,expired:true};
+  return{ok:true,expYmd};
+}
+
+function getLicStatus(){
+  if(LIC.key){
+    const v=verifyLicenseKey(LIC.key,LIC.devId);
+    if(v.ok){
+      const expMs=new Date(fmtYmd(v.expYmd)+'T23:59:59').getTime();
+      const daysLeft=Math.max(1,Math.ceil((expMs-Date.now())/86400000));
+      return{kind:'pro',expDate:fmtYmd(v.expYmd),daysLeft};
+    }
+    return{kind:'expired',daysLeft:0};
+  }
+  const trialEnd=LIC.installAt+TRIAL_DAYS*86400000;
+  const rem=trialEnd-Date.now();
+  if(rem<=0)return{kind:'expired',daysLeft:0};
+  return{kind:'trial',daysLeft:Math.ceil(rem/86400000)};
+}
 
 // ---------- TRANSLATION HELPERS ----------
 const L=()=>I18N[DEV.lang||'ro']||I18N.ro;
@@ -970,8 +1116,13 @@ function vHome(){
 
   const ep=getSyncEndpoint();
   const footerNote=ep?t('syncedNote',{room:esc(ep.room),status:t('syncStatus'+syncState[0].toUpperCase()+syncState.slice(1))}):t('localSaveNote');
+  const lic=getLicStatus();
+  const licBar=lic.kind==='pro'
+    ?`<div class="trial-bar" id="trialBar"><span>${t('proBadge',{date:lic.expDate})}</span><span>🔑</span></div>`
+    :`<div class="trial-bar ${lic.kind==='expired'?'warn-b':''}" id="trialBar"><span>${lic.kind==='expired'?t('licExpiredBanner'):t('trialBanner',{d:lic.daysLeft})}</span><span>➜</span></div>`;
 
   return `
+  ${licBar}
   <div class="card hero">
     <div class="mu">${t('savings')}</div>
     <div class="big">${bal<0?'-':''}${rs(Math.abs(bal))}</div>
@@ -1020,6 +1171,7 @@ function vHome(){
       <a class="btn g sm" href="tel:03041291775" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">${t('callBtn')}</a>
       <a class="btn sm" href="https://wa.me/923041291775" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">${t('waBtn')}</a>
     </div>
+    <button type="button" class="btn g w sm" id="openLicBtn" style="margin-top:8px">${t('licBtn')}</button>
     ${!window.matchMedia('(display-mode: standalone)').matches?`<button type="button" class="btn g w sm" id="installAppBtn" style="margin-top:8px">${t('installApp')}</button>`:''}
   </div>`;
 }
@@ -1176,6 +1328,8 @@ function wireViewEvents(){
   const gs=m.querySelector('#goSal');if(gs)gs.onclick=()=>openI('salary');
   const ge=m.querySelector('#goExtInc');if(ge)ge.onclick=()=>openI('extra');
   const ib=m.querySelector('#installAppBtn');if(ib)ib.onclick=triggerInstall;
+  const tb=m.querySelector('#trialBar');if(tb)tb.onclick=()=>openLicenseModal(getLicStatus().kind==='expired');
+  const ol=m.querySelector('#openLicBtn');if(ol)ol.onclick=()=>openLicenseModal(getLicStatus().kind==='expired');
 
   m.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{fc=b.dataset.fc;render()});
   m.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{fp=b.dataset.fp;render()});
@@ -1213,12 +1367,14 @@ function wireViewEvents(){
 }
 
 // ---------- MODAL HELPERS ----------
-function modal(title,body){
+function modal(title,body,locked){
   const m=document.createElement('div');m.className='modal';
-  m.innerHTML=`<div class="sheet"><div class="row"><h3 style="margin:0">${title}</h3><button type="button" class="btn g sm" id="x">✕</button></div>${body}</div>`;
+  m.innerHTML=`<div class="sheet"><div class="row"><h3 style="margin:0">${title}</h3><button type="button" class="btn g sm" id="x" ${locked?'style="display:none"':''}>✕</button></div>${body}</div>`;
   document.body.appendChild(m);
-  m.querySelector('#x').onclick=()=>m.remove();
-  m.addEventListener('click',e=>{if(e.target===m)m.remove()});
+  if(!locked){
+    m.querySelector('#x').onclick=()=>m.remove();
+    m.addEventListener('click',e=>{if(e.target===m)m.remove()});
+  }
   return m;
 }
 const inp=(n,l,v,ex)=>`<label>${l}</label><input name="${n}" ${ex||''} value="${esc(v)}">`;
@@ -1504,11 +1660,72 @@ function openLangModal(firstRun){
     ['ro','💬 Roman Urdu','Urdu in English letters']
   ];
   const m=modal(t('chooseLang'),`<div class="mu" style="margin-top:6px">${t('chooseLangSub')}</div>
-    <div class="lang-grid">${opts.map(([k,n,sub])=>`<button type="button" class="lang-opt ${(DEV.lang||'ro')===k?'on':''}" data-lg="${k}"><div><b>${n}</b><div class="mu">${sub}</div></div><span>${(DEV.lang||'ro')===k?'✔':''}</span></button>`).join('')}</div>`);
-  if(firstRun)m.querySelector('#x').style.display='none';
+    <div class="lang-grid">${opts.map(([k,n,sub])=>`<button type="button" class="lang-opt ${(DEV.lang||'ro')===k?'on':''}" data-lg="${k}"><div><b>${n}</b><div class="mu">${sub}</div></div><span>${(DEV.lang||'ro')===k?'✔':''}</span></button>`).join('')}</div>`,firstRun);
   m.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{
     DEV.lang=b.dataset.lg;saveDev();m.remove();render();
+    enforceLicenseGate();
   });
+}
+
+function openLicenseModal(locked){
+  const st=getLicStatus();
+  const isLocked=!!locked||st.kind==='expired';
+  const title=isLocked?t('licLockedTitle'):t('licTitle');
+  const sub=st.kind==='pro'?t('licProSub',{date:st.expDate,d:st.daysLeft}):(isLocked?t('licLockedSub'):t('licTrialSub',{d:st.daysLeft}));
+  const waText=encodeURIComponent(`Assalam-o-Alaikum Muhammad Asim Raza,\nI want to upgrade Ghar Kharcha Manager (Rs 1,000/Year).\nDevice ID: ${LIC.devId}\nI am sending EasyPaisa payment screenshot to 03041291775.`);
+
+  const m=modal(title,`
+    <div class="chips" style="margin-top:8px">
+      ${[['en','EN'],['ur','اردو'],['ro','Roman']].map(([k,nm])=>`<button type="button" class="chip ${(DEV.lang||'ro')===k?'on':''}" data-swlg="${k}">${nm}</button>`).join('')}
+    </div>
+    <div class="mu" style="margin-top:4px">${sub}</div>
+    <div class="pay-box">
+      <b style="color:var(--pr)">${t('planLbl')}</b>
+      <div class="mu" style="margin-top:6px;font-weight:700;color:var(--tx)">${t('epTitle')}</div>
+      <div class="row" style="margin-top:4px">
+        <div>
+          <div class="mu">${t('epAccLbl')}</div>
+          <div class="ep-num" dir="ltr">03041291775</div>
+          <div class="mu">${t('epNameLbl')} <b style="color:var(--tx)">Muhammad Asim Raza</b></div>
+          <div class="mu">${t('devBy')}: <b style="color:var(--tx)">Jiksani Solutions</b></div>
+        </div>
+        <button type="button" class="btn sm" id="cpEp">${t('copyEp')}</button>
+      </div>
+      <div class="row" style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(15,123,95,.2)">
+        <div><span class="mu">${t('devIdLbl')}</span> <b dir="ltr">${esc(LIC.devId)}</b></div>
+        <button type="button" class="btn g sm" id="cpDev">${t('copyEp')}</button>
+      </div>
+      <a class="btn w sm" href="https://wa.me/923041291775?text=${waText}" target="_blank" rel="noopener" style="margin-top:10px;text-decoration:none;display:block;text-align:center">${t('sendPayWa')}</a>
+    </div>
+    <label>${t('enterKeyLbl')}</label>
+    <input id="licIn" dir="ltr" placeholder="${esc(t('keyPh'))}" value="${esc(LIC.key||'')}">
+    <button type="button" class="btn w" id="actBtn" style="margin-top:10px">${t('activateBtn')}</button>
+  `,isLocked);
+
+  m.querySelectorAll('[data-swlg]').forEach(b=>b.onclick=()=>{
+    DEV.lang=b.dataset.swlg;saveDev();m.remove();render();openLicenseModal(isLocked);
+  });
+  m.querySelector('#cpEp').onclick=()=>{
+    if(navigator.clipboard)navigator.clipboard.writeText('03041291775').catch(()=>{});
+    alert(t('epCopied'));
+  };
+  m.querySelector('#cpDev').onclick=()=>{
+    if(navigator.clipboard)navigator.clipboard.writeText(LIC.devId).catch(()=>{});
+    alert(LIC.devId);
+  };
+  m.querySelector('#actBtn').onclick=()=>{
+    const val=m.querySelector('#licIn').value.trim().toUpperCase();
+    const res=verifyLicenseKey(val,LIC.devId);
+    if(!res.ok){alert(t('keyInvalid'));return}
+    LIC.key=val;saveLic();m.remove();render();
+    alert(t('keyActivated',{date:fmtYmd(res.expYmd)}));
+  };
+}
+
+function enforceLicenseGate(){
+  if(getLicStatus().kind==='expired'&&!document.querySelector('.modal')){
+    openLicenseModal(true);
+  }
 }
 
 function openJointModal(){
@@ -1633,6 +1850,7 @@ async function triggerInstall(){
   await detectServer();
   render();
   if(!DEV.lang)openLangModal(true);
+  else enforceLicenseGate();
   if(getSyncEndpoint()){
     pullSync(true);
     ensureSyncLoop();
