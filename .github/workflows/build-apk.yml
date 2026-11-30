@@ -1,0 +1,33 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Sync Web Assets
+        run: |
+          mkdir -p android-app/app/src/main/assets/www
+          cp index.html manifest.json icon-192.png icon-512.png android-app/app/src/main/assets/www/
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+      - name: Build Debug APK
+        working-directory: android-app
+        run: gradle assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghar-kharcha-manager-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
