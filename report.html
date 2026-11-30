@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>ماہانہ رپورٹ – گھر خرچہ مینیجر</title>
+    <style>
+        body {font-family: 'Arial', sans-serif; margin:20px; background:#f9f9f9;}
+        h1 {text-align:center; color:#2c572a;}
+        .form-section {margin-bottom:20px; background:#fff; padding:15px; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,.1);}
+        label {display:block; margin-bottom:5px; font-weight:bold;}
+        select, input {width:100%; padding:8px; margin-bottom:10px; border:1px solid #ccc; border-radius:4px;}
+        button {background:#2c572a; color:#fff; border:none; padding:10px 20px; border-radius:4px; cursor:pointer;}
+        button:hover {background:#3e7b38;}
+        table {width:100%; border-collapse:collapse; margin-top:20px; background:#fff;}
+        th, td {border:1px solid #ddd; padding:8px; text-align:left;}
+        th {background:#2c572a; color:#fff;}
+        .no-data {text-align:center; padding:20px; color:#777;}
+    </style>
+</head>
+<body>
+    <h1>ماہانہ رپورٹ</h1>
+    <div class="form-section">
+        <label for="monthSelect">ماہ منتخب کریں</label>
+        <select id="monthSelect"></select>
+        <label for="categoryFilter">کیٹیگری فلٹر (اختیاری)</label>
+        <select id="categoryFilter">
+            <option value="">تمام کیٹیگریز</option>
+        </select>
+        <button id="generateBtn">رپورٹ بنائیں</button>
+    </div>
+    <div id="reportContainer"></div>
+    <script>
+        // Helper: get last 12 months as "YYYY-MM" strings
+        function getLastMonths(count) {
+            const months = [];
+            const now = new Date();
+            for (let i = 0; i < count; i++) {
+                const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                const month = d.toISOString().slice(0,7); // YYYY-MM
+                months.push(month);
+            }
+            return months;
+        }
+
+        // Populate month dropdown
+        const monthSelect = document.getElementById('monthSelect');
+        getLastMonths(12).forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m;
+            const [y, mo] = m.split('-');
+            const monthName = new Date(m + '-01').toLocaleString('ur-PK', { month: 'long', year: 'numeric' });
+            opt.textContent = monthName;
+            monthSelect.appendChild(opt);
+        });
+
+        // Load expenses from LocalStorage (assumes a key "expenses" with JSON array)
+        function loadExpenses() {
+            const raw = localStorage.getItem('expenses');
+            if (!raw) return [];
+            try { return JSON.parse(raw); } catch(e) { console.error('Invalid expenses JSON', e); return []; }
+        }
+
+        const expenses = loadExpenses();
+        // Populate category filter based on existing data
+        const categorySet = new Set(expenses.map(e => e.category).filter(Boolean));
+        const catSelect = document.getElementById('categoryFilter');
+        categorySet.forEach(cat => {
+            const opt = document.createElement('option');
+            opt.value = cat;
+            opt.textContent = cat;
+            catSelect.appendChild(opt);
+        });
+
+        function filterExpenses(month, category) {
+            return expenses.filter(e => {
+                const d = new Date(e.date);
+                const monthKey = d.toISOString().slice(0,7);
+                const monthMatch = monthKey === month;
+                const catMatch = category ? e.category === category : true;
+                return monthMatch && catMatch;
+            });
+        }
+
+        function formatCurrency(val) {
+            return new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR' }).format(val);
+        }
+
+        function generateTable(data) {
+            if (!data.length) return '<div class="no-data">اس منتخب مہینے کے لیے کوئی ریکارڈ نہیں ملا۔</div>';
+            let html = '<table><thead><tr><th>تاریخ</th><th>کیٹیگری</th><th>رقم</th><th>نوٹ</th></tr></thead><tbody>';
+            let total = 0;
+            data.forEach(item => {
+                const dateStr = new Date(item.date).toLocaleDateString('ur-PK');
+                html += `<tr><td>${dateStr}</td><td>${item.category || ''}</td><td>${formatCurrency(item.amount)}</td><td>${item.note || ''}</td></tr>`;
+                total += Number(item.amount) || 0;
+            });
+            html += `<tr style="font-weight:bold;background:#eef"><td colspan="2">کل</td><td>${formatCurrency(total)}</td><td></td></tr>`;
+            html += '</tbody></table>';
+            // Add CSV download button
+            html += '<button id="downloadCsv" style="margin-top:10px;background:#0066cc;">CSV ڈاؤن لوڈ کریں</button>';
+            return html;
+        }
+
+        function downloadCsv(data) {
+            const header = ['Date','Category','Amount','Note'];
+            const rows = data.map(i => [i.date,i.category,i.amount,i.note].map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`).join(','));
+            const csv = [header.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `monthly_report_${monthSelect.value}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        document.getElementById('generateBtn').addEventListener('click',()=>{
+            const month = monthSelect.value;
+            const category = catSelect.value;
+            const filtered = filterExpenses(month, category);
+            const container = document.getElementById('reportContainer');
+            container.innerHTML = generateTable(filtered);
+            const dlBtn = document.getElementById('downloadCsv');
+            if (dlBtn) {
+                dlBtn.addEventListener('click',()=>downloadCsv(filtered));
+            }
+        });
+    </script>
+</body>
+</html>
