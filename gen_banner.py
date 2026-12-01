@@ -37,7 +37,7 @@ draw.text(((img_w - w) / 2, 150), headline, font=font_head, fill='white')
 features = [
     '• مفت ٹرائل (10 دن)',
     '• آسان ادائیگی EasyPaisa',
-    '• لائسنس کی تجدید 1000 روپے/سال'
+    '• لائسنس کی تجدید 500 روپے/سال'
 ]
 font_feat = load_font(50)
 y = 300

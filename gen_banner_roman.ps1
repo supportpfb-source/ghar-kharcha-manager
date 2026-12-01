@@ -40,7 +40,7 @@ $graphics.DrawString($headline, $fontHead, $white, $x, $y)
 $features = @(
     '• Free Trial (10 days)',
     '• Easy Payment via EasyPaisa',
-    '• License Renewal 1000 PKR/year'
+    '• License Renewal 500 PKR/year'
 )
 $fontFeat = Load-Font 50
 $y = 300
