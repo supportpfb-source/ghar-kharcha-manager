@@ -271,8 +271,8 @@ label{display:block;font-size:clamp(12px,3.2vw,13px);font-weight:600;color:var(-
 .bar{height:9px;background:var(--bd);border-radius:6px;overflow:hidden;margin:5px 0 11px}
 .bar i{display:block;height:100%;border-radius:6px;transition:width .35s ease}
 .empty{text-align:center;color:var(--mu);padding:28px 12px}
-.seg{display:flex;gap:6px;margin-bottom:12px;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--bd);box-shadow:var(--sh-sm)}
-.seg .btn{flex:1;padding:9px 6px;border-radius:12px}
+.seg{display:flex;gap:5px;margin-bottom:12px;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--bd);box-shadow:var(--sh-sm)}
+.seg .btn{flex:1;min-width:0;padding:8px 4px;border-radius:12px;font-size:clamp(10.5px,2.9vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.sg:empty{display:none}
 .sgc{border:0;background:var(--pr2);color:var(--pr);border-radius:16px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .rw{background:var(--card2);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:10px}
@@ -300,6 +300,43 @@ label{display:block;font-size:clamp(12px,3.2vw,13px);font-weight:600;color:var(-
 .guide{background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:11px 13px;font-size:13px;margin-top:8px}
 .guide summary{font-weight:700;cursor:pointer}
 .guide ol{margin:8px 0 0;padding-inline-start:18px}
+
+/* Mini Robot (MunshiBot) */
+@keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes botBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes botPop{0%{transform:scale(.92)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.bot-card{
+  background:linear-gradient(135deg,var(--card) 0%,var(--pr2) 160%);
+  border:1px solid rgba(13,122,95,.2);border-radius:20px;padding:12px 13px;
+  margin-bottom:13px;box-shadow:var(--sh-sm);display:flex;align-items:center;gap:12px;
+}
+.bot-avatar{
+  flex:none;width:58px;height:58px;border-radius:18px;
+  background:linear-gradient(145deg,var(--pr2),var(--card));
+  border:1.5px solid rgba(13,122,95,.22);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;box-shadow:var(--sh-sm);
+}
+.bot-avatar svg{width:46px;height:46px;animation:botFloat 3s ease-in-out infinite}
+.bot-avatar.pop svg{animation:botPop .32s ease}
+.bot-eye{transform-box:fill-box;transform-origin:center;animation:botBlink 4.2s infinite}
+.bot-body{flex:1;min-width:0}
+.bot-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
+.bot-name{font-size:12px;font-weight:800;color:var(--pr);display:inline-flex;align-items:center;gap:4px}
+.bot-msg{font-size:clamp(12px,3.3vw,13.5px);line-height:1.45;color:var(--tx)}
+.bot-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bot-btn{
+  border:1px solid rgba(13,122,95,.22);background:var(--card);color:var(--pr);
+  border-radius:12px;padding:4px 10px;font:700 11.5px inherit;cursor:pointer;
+}
+.bot-btn:active{transform:scale(.95)}
+.bot-toast{
+  position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);z-index:25;max-width:90vw;
+  background:var(--card);color:var(--tx);border:1.5px solid var(--pr);
+  border-radius:18px;padding:9px 14px;box-shadow:0 10px 28px rgba(0,0,0,.22);
+  display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;
+  animation:fadeUp .2s ease-out;cursor:pointer;
+}
 </style>
 </head>
 <body>
@@ -382,10 +419,16 @@ en:{
   // Rashan
   rashanAutoTitle:'🛒 Auto Monthly Rashan List',
   rashanSub:'Partners just mark what finished or is low — the monthly buy list builds automatically!',
-  toBuyTab:'🛒 To Buy ({n})', availTab:'✅ At Home ({n})', stockTab:'📦 All Stock ({n})',
+  toBuyTab:'🛒 Buy ({n})', availTab:'✅ Home ({n})', stockTab:'📦 All ({n})', pickTab:'☑️ Select',
   estCost:'Estimated Rashan Cost',
   buyFromSelected:'✔ Save Checked as Expense ({n})',
-  shareWa:'📤 WhatsApp / Copy List',
+  shareWa:'📋 Copy',
+  sendWaBtn:'💬 WhatsApp',
+  quickAddTitle2:'➕ Add Missing Item (Saved for next month)',
+  quickAddBtn:'+ Add & Tick',
+  pickedSummary:'Selected: {n} items',
+  clearPickBtn:'Clear',
+  goPickBtn:'☑️ Select / Add Items',
   copiedMsg:'Rashan list copied! Ready to paste in WhatsApp.',
   toBuyEmpty:'Nothing to buy! All tracked items are available at home.',
   availEmpty:'No items marked available yet.',
@@ -484,6 +527,32 @@ en:{
   keyActivated:'🎉 License activated! Valid until {date}',
   keyInvalid:'❌ Invalid or expired License Key for this Device ID.',
   licBtn:'🔑 License / Upgrade',
+  botName:'MunshiBot',
+  botTag:'Smart Assistant',
+  botNextTip:'💬 Funny Tip',
+  botCheckup:'📊 Checkup',
+  botModalTitle:'🤖 MunshiBot — Monthly Checkup',
+  botNoIncome:'Beep! Add your salary or income first — seeing only expenses is making my calculator dizzy!',
+  botOver:'Beep-boop! Expenses crossed the limit — go easy on samosas & takeout or the wallet will file a complaint!',
+  botHighSave:'Wah! {pct}% saved this month! My circuits are dancing — you are the true Finance Minister of this home!',
+  botRashan:'Kitchen radar alert! {n} item(s) out or low — check the Rashan list before visiting the shop!',
+  botTrialLow:'Beep! My 10-day chai-pani trial ends in {d} day(s) — hire me for a full year at just Rs 500!',
+  botGood:'All accounts look neat & balanced! Tap any category below when you buy something.',
+  botSaved:'Entry logged! My robotic ledger never forgets.',
+  botProAct:'Woohoo! Pro License active — I am on full-year duty now!',
+  mktRatesBtn:'📈 Market Rates & Sources',
+  mktRatesTitle:'📈 Expected Market Rates (Pakistan)',
+  mktRatesSub:'Verified online retail & mandi rates (late Nov / Dec 2026). Tap "Apply" on Rashan items to update your estimates.',
+  hygGuideTitle:'🏆 Best Hygiene Brands Guide (Tap to pick)',
+  botTips:[
+    'Rule #1 of Ghar Kharcha: "Just buying milk" always ends up costing Rs 1,500.',
+    'Small daily snacks silently eat 20% of the budget — I am watching you, chai-samosa!',
+    'Use Bulk Entry after grocery shopping — my fingers type faster than a calculator!',
+    'Mark finished kitchen items in Rashan tab so nobody forgets coriander again.',
+    'Pro Tip: Set a monthly budget so I can beep politely before money vanishes!',
+    'Udhaar tip: Write down every loan — memory is great until 3 months pass.',
+    'Joint Sync lets Husband & Wife see the same numbers — zero "where did 500 go?" debates!'
+  ],
   cat:{
     grocery:{n:'Grocery',ph:'e.g. Chawal, Atta, Cheeni'},
     veg:{n:'Vegetables',ph:'e.g. Aloo, Pyaz, Tamatar'},
@@ -493,6 +562,7 @@ en:{
     crock:{n:'Crockery',ph:'e.g. Plate, Glass, Pot'},
     medical:{n:'Medical',l:'Medicine / Doctor / Test',dl:['Doctor Fee','Medicine / Dawai','Lab Test','Hospital / Clinic','First Aid','Dental']},
     personal:{n:'Personal Care',l:'What personal care item?',dl:['Salon / Haircut','Soap / Bodywash','Shampoo','Toothpaste','Skincare / Cream','Perfume','Shaving / Razor']},
+    hygiene:{n:'Hygiene',ph:'e.g. Sanitary Pads, Perfume, Veet, Handwash'},
     refreshment:{n:'Refreshment',l:'Tea / Snacks / Dine out?',dl:['Chai / Coffee','Snacks / Samosa','Cold Drink / Juice','Ice Cream','Guest Refreshment','Fast Food / Dine Out']},
     bill:{n:'Utility Bills',l:'Which bill?',dl:['Electricity','Gas','Water','Internet','Mobile','Cable','House Rent']},
     pocket:{n:'Pocket Money',l:'Given to whom?',dl:['Wife','Kids','Parents','Self']},
@@ -546,11 +616,17 @@ ro:{
   howMuchPay:'Kitni raqam? (baqi {r})',
   rashanAutoTitle:'🛒 Automatic Monthly Rashan List',
   rashanSub:'Partners sirf yeh batayein ke kya khatam ya kam hai — mahine ki list khud ban jayegi!',
-  toBuyTab:'🛒 Lana Hai ({n})', availTab:'✅ Nahi Lana ({n})', stockTab:'📦 Sab Saman ({n})',
+  toBuyTab:'🛒 Lana ({n})', availTab:'✅ Ghar ({n})', stockTab:'📦 Sab ({n})', pickTab:'☑️ Select',
   estCost:'Andazan Rashan Bill',
   buyFromSelected:'✔ Tik kiye hue Kharche me Save karein ({n})',
-  shareWa:'📤 WhatsApp / Copy List',
-  copiedMsg:'Rashan list copy ho gayi! WhatsApp me paste kar dein.',
+  shareWa:'📋 Copy',
+  sendWaBtn:'💬 WhatsApp',
+  quickAddTitle2:'➕ Naya Item Add Karein (Next month saved rahega)',
+  quickAddBtn:'+ Add & Tick',
+  pickedSummary:'Selected: {n} items',
+  clearPickBtn:'Clear',
+  goPickBtn:'☑️ Checkboxes se List Banayein',
+  copiedMsg:'Rashan list rates ke saath copy ho gayi!',
   toBuyEmpty:'Kuch nahi lana! Ghar me sab saman maujood hai.',
   availEmpty:'Abhi kisi cheez par "Ghar me hai" mark nahi hua.',
   searchPh:'Saman dhoondein (jaise: Atta, Oil, Sabun)...',
@@ -646,6 +722,32 @@ ro:{
   keyActivated:'🎉 License activate ho gaya! Valid till {date}',
   keyInvalid:'❌ Yeh License Key is Device ID ke liye ghalat ya expire hai.',
   licBtn:'🔑 License / Upgrade',
+  botName:'MunshiBot',
+  botTag:'Smart Assistant',
+  botNextTip:'💬 Funny Tip',
+  botCheckup:'📊 Hisaab Check',
+  botModalTitle:'🤖 MunshiBot — Mahine ka Checkup',
+  botNoIncome:'Beep! Pehle salary ya income add karein — sirf kharche dekh kar mera calculator chakkar kha raha hai!',
+  botOver:'Beep-boop! Budget ki hadd paar ho rahi hai — samosay aur bahar ka khana thora kam karein warna wallet ro padega!',
+  botHighSave:'Wah! {pct}% bachat! Itni samajhdari dekh kar mere circuits khushi se naach rahe hain — asli Finance Minister aap hain!',
+  botRashan:'Kitchen radar alert! {n} cheezein khatam ya kam hain — dukaan jaane se pehle Rashan list zaroor dekh lein!',
+  botTrialLow:'Beep! Mera 10-din ka chai-pani trial {d} din me khatam hoga — sirf Rs 500/saal me mujhe poora saal kaam par rakhein!',
+  botGood:'Hisaab kitab bilkul chakachak chal raha hai! Koi naya kharcha ho to neeche tap karein.',
+  botSaved:'Entry save ho gayi! Mere robotic register me pakka likh liya gaya hai.',
+  botProAct:'Shabash! Pro License active — ab main poora 1 saal non-stop kaam karunga!',
+  mktRatesBtn:'📈 Bahar ke Rates & Source',
+  mktRatesTitle:'📈 Expected Market Rates (Pakistan)',
+  mktRatesSub:'Online verified retail aur mandi rates (Nov / Dec 2026). Saman ke mutabiq estimated rate yahan se dekh sakte hain.',
+  hygGuideTitle:'🏆 Best Hygiene Brands Guide (Tap karke chunein)',
+  botTips:[
+    'Ghar kharche ka Qanoon #1: "Sirf doodh lene ja raha hoon" hamesha Rs 1,500 ka bill banata hai.',
+    'Chhoti chhoti chai aur snacks chupke se 20% budget kha jate hain — main sab dekh raha hoon!',
+    'Badi shopping ke baad Bulk Entry use karein — 10 cheezein 10 second me save!',
+    'Kitchen me jo cheez khatam ho foran Rashan tab me mark karein — dhaniya phir kabhi miss nahi hoga.',
+    'Pro Tip: Mahine ka budget set karein taake paise khatam hone se pehle main beep kar sakoon!',
+    'Udhaar tip: Har udhaar foran likhein — yaadasht achhi hai magar mera database zyada pakka hai.',
+    'Joint Sync se Miya-Biwi dono ko same hisaab dikhega — "500 kahan gaye?" wali behas khatam!'
+  ],
   cat:{
     grocery:{n:'Grocery',ph:'Jaise: Chawal, Atta, Cheeni'},
     veg:{n:'Vegetables',ph:'Jaise: Aloo, Pyaz, Tamatar'},
@@ -655,6 +757,7 @@ ro:{
     crock:{n:'Crockery',ph:'Jaise: Plate, Glass, Dega'},
     medical:{n:'Medical',l:'Dawai / Doctor / Test',dl:['Doctor Fee','Dawai / Medicine','Lab Test','Hospital / Clinic','First Aid','Dental']},
     personal:{n:'Personal Care',l:'Personal care ki kaun si cheez?',dl:['Salon / Haircut','Sabun / Bodywash','Shampoo','Toothpaste','Skincare / Cream','Perfume','Shaving / Razor']},
+    hygiene:{n:'Hygiene',ph:'Jaise: Sanitary Pads, Perfume, Veet, Handwash'},
     refreshment:{n:'Refreshment',l:'Chai / Snacks / Bahar khana?',dl:['Chai / Coffee','Snacks / Samosa','Cold Drink / Juice','Ice Cream','Mehman Nashta','Fast Food / Bahar Khana']},
     bill:{n:'Utility Bills',l:'Kaun sa bill?',dl:['Bijli','Gas','Pani','Internet','Mobile','Cable','Kiraya']},
     pocket:{n:'Pocket Money',l:'Kis ko diya?',dl:['Wife','Bachay','Walidain','Apne liye']},
@@ -708,11 +811,17 @@ ur:{
   howMuchPay:'کتنی رقم؟ (باقی {r})',
   rashanAutoTitle:'🛒 خودکار ماہانہ راشن لسٹ',
   rashanSub:'پارٹنرز صرف یہ بتائیں کہ گھر میں کیا ختم یا کم ہے — ماہانہ لسٹ خود بخود بن جائے گی!',
-  toBuyTab:'🛒 لانا ہے ({n})', availTab:'✅ گھر میں موجود ({n})', stockTab:'📦 تمام سامان ({n})',
+  toBuyTab:'🛒 لانا ({n})', availTab:'✅ گھر ({n})', stockTab:'📦 تمام ({n})', pickTab:'☑️ منتخب',
   estCost:'راشن کا اندازاً خرچہ',
   buyFromSelected:'✔ منتخب چیزیں خرچے میں محفوظ کریں ({n})',
-  shareWa:'📤 واٹس ایپ / کاپی لسٹ',
-  copiedMsg:'راشن کی لسٹ کاپی ہو گئی! واٹس ایپ میں پیسٹ کریں۔',
+  shareWa:'📋 کاپی',
+  sendWaBtn:'💬 واٹس ایپ',
+  quickAddTitle2:'➕ نیا سامان شامل کریں (آئندہ مہینوں کے لیے محفوظ)',
+  quickAddBtn:'+ شامل اور منتخب',
+  pickedSummary:'منتخب سامان: {n}',
+  clearPickBtn:'صاف کریں',
+  goPickBtn:'☑️ چیک باکس سے لسٹ بنائیں',
+  copiedMsg:'راشن کی لسٹ متوقع ریٹس کے ساتھ کاپی ہو گئی!',
   toBuyEmpty:'کچھ نہیں لانا! گھر میں تمام سامان موجود ہے۔',
   availEmpty:'ابھی کسی چیز پر "گھر میں ہے" نشان نہیں لگایا گیا۔',
   searchPh:'سامان تلاش کریں (مثلاً آٹا، تیل، صابن)...',
@@ -808,6 +917,32 @@ ur:{
   keyActivated:'🎉 لائسنس فعال ہو گیا! {date} تک کارآمد',
   keyInvalid:'❌ یہ لائسنس کی اس ڈیوائس کے لیے غلط یا ختم ہو چکی ہے۔',
   licBtn:'🔑 لائسنس / اپ گریڈ',
+  botName:'منشی بوٹ',
+  botTag:'اسمارٹ اسسٹنٹ',
+  botNextTip:'💬 دلچسپ مشورہ',
+  botCheckup:'📊 ماہانہ جائزہ',
+  botModalTitle:'🤖 منشی بوٹ — ماہانہ حساب کتاب',
+  botNoIncome:'بیپ! پہلے تنخواہ یا آمدنی درج کریں — صرف اخراجات دیکھ کر میرا کیلکولیٹر چکرا رہا ہے!',
+  botOver:'بیپ بوپ! بجٹ کی حد پار ہو رہی ہے — سموسے اور باہر کا کھانا ذرا کم کریں ورنہ والٹ رو پڑے گا!',
+  botHighSave:'واہ! اس مہینے {pct}% بچت! اتنی سمجھداری دیکھ کر میرے سرکٹ خوشی سے جھوم رہے ہیں!',
+  botRashan:'کچن ریڈار الرٹ! {n} چیزیں ختم یا کم ہیں — بازار جانے سے پہلے راشن لسٹ ضرور دیکھ لیں!',
+  botTrialLow:'بیپ! میرا ۱۰ دن کا مفت ٹرائل {d} دن میں ختم ہو گا — صرف ۵۰۰ روپے سالانہ میں مجھے پورا سال کام پر رکھیں!',
+  botGood:'حساب کتاب بالکل زبردست چل رہا ہے! کوئی نیا خرچہ ہو تو نیچے ٹیپ کریں۔',
+  botSaved:'اندراج محفوظ ہو گیا! میرے روبوٹک رجسٹر میں پکا لکھ لیا گیا ہے۔',
+  botProAct:'شاباش! سالانہ لائسنس فعال ہو گیا — اب میں پورا سال نان اسٹاپ خدمت کروں گا!',
+  mktRatesBtn:'📈 مارکیٹ ریٹس اور ذرائع',
+  mktRatesTitle:'📈 متوقع مارکیٹ ریٹس (پاکستان)',
+  mktRatesSub:'آن لائن تصدیق شدہ ریٹیل اور منڈی ریٹس (نومبر / دسمبر ۲۰۲۶)۔',
+  hygGuideTitle:'🏆 بہترین ہائجین برانڈز کا مشورہ (ٹیپ کر کے منتخب کریں)',
+  botTips:[
+    'گھر خرچے کا اصول نمبر ۱: "صرف دودھ لینے جا رہا ہوں" اکثر ۱۵۰۰ روپے کا بل بناتا ہے۔',
+    'روزانہ کی چھوٹی چائے اور اسنیکس چپکے سے ۲۰٪ بجٹ کھا جاتے ہیں — میں سب دیکھ رہا ہوں!',
+    'بڑی خریداری کے بعد بلک انٹری استعمال کریں — ۱۰ چیزیں چند سیکنڈ میں محفوظ!',
+    'کچن میں جو چیز ختم ہو فوراً راشن ٹیب میں نشان لگائیں — اب کوئی چیز نہیں بھولے گی۔',
+    'مشورہ: ماہانہ بجٹ ضرور مقرر کریں تاکہ میں وقت پر خبردار کر سکوں!',
+    'ادھار کا اصول: ہر رقم فوراً لکھیں — یادداشت اچھی سہی مگر میرا ریکارڈ زیادہ پکا ہے۔',
+    'مشترکہ اکاؤنٹ سے میاں بیوی دونوں کو ایک جیسا حساب نظر آئے گا — کوئی بحث نہیں!'
+  ],
   cat:{
     grocery:{n:'گروسری / راشن',ph:'مثلاً چاول، آٹا، چینی'},
     veg:{n:'سبزیاں',ph:'مثلاً آلو، پیاز، ٹماٹر'},
@@ -817,6 +952,7 @@ ur:{
     crock:{n:'برتن / کراکری',ph:'مثلاً پلیٹ، گلاس، دیگچی'},
     medical:{n:'میڈیکل خرچہ',l:'دوائی / ڈاکٹر / ٹیسٹ',dl:['ڈاکٹر فیس','دوائی','لیب ٹیسٹ','ہسپتال / کلینک','فرسٹ ایڈ','ڈینٹل']},
     personal:{n:'ذاتی نگہداشت',l:'ذاتی نگہداشت کی کون سی چیز؟',dl:['سیلون / حجام','صابن / باڈی واش','شیمپو','ٹوتھ پیسٹ','اسکن کیئر / کریم','پرفیوم','شیونگ']},
+    hygiene:{n:'ہائجین / صفائی',ph:'مثلاً سینیٹری پیڈز، پرفیوم، ہیئر ریموول، ہینڈ واش'},
     refreshment:{n:'ریفریشمنٹ',l:'چائے / اسنیکس / باہر کھانا؟',dl:['چائے / کافی','اسنیکس / سموسہ','کولڈ ڈرنک / جوس','آئس کریم','مہمانوں کی خاطر تواضع','فاسٹ فوڈ / باہر کھانا']},
     bill:{n:'یوٹیلٹی بلز',l:'کون سا بل؟',dl:['بجلی','گیس','پانی','انٹرنیٹ','موبائل','کیبل','کرایہ']},
     pocket:{n:'جیب خرچ',l:'کس کو دیا؟',dl:['بیگم','بچے','والدین','ذاتی']},
@@ -836,6 +972,7 @@ const CAT_META=[
   {k:'crock',i:'🍽️',c:'#a06cd5',m:'i',u:'piece'},
   {k:'medical',i:'💊',c:'#e53935',m:'a'},
   {k:'personal',i:'🧴',c:'#8e24aa',m:'a'},
+  {k:'hygiene',i:'🧼',c:'#00897b',m:'i',u:'packet'},
   {k:'refreshment',i:'☕',c:'#fb8c00',m:'a'},
   {k:'bill',i:'💡',c:'#e6a100',m:'a'},
   {k:'pocket',i:'💰',c:'#e0793a',m:'a'},
@@ -845,28 +982,67 @@ const CK=Object.fromEntries(CAT_META.map(c=>[c.k,c]));
 const UNIT_KEYS=['kg','gram','litre','dozen','packet','piece','bottle','gallon','set','bori','strip','tube','box'];
 
 const DEFAULT_PANTRY=[
-  {id:'p_atta',name:'Atta',cat:'grocery',qty:20,unit:'kg',rate:2800,monthly:true,status:'ok'},
+  {id:'p_atta',name:'Atta',cat:'grocery',qty:20,unit:'kg',rate:120,monthly:true,status:'ok'},
   {id:'p_chawal',name:'Chawal',cat:'grocery',qty:5,unit:'kg',rate:350,monthly:true,status:'ok'},
-  {id:'p_oil',name:'Cooking Oil',cat:'grocery',qty:5,unit:'litre',rate:550,monthly:true,status:'ok'},
-  {id:'p_ghee',name:'Ghee',cat:'grocery',qty:2,unit:'kg',rate:540,monthly:false,status:'ok'},
-  {id:'p_cheeni',name:'Cheeni',cat:'grocery',qty:3,unit:'kg',rate:160,monthly:true,status:'ok'},
-  {id:'p_chai',name:'Chai Patti',cat:'grocery',qty:1,unit:'packet',rate:1400,monthly:true,status:'ok'},
-  {id:'p_namak',name:'Namak',cat:'grocery',qty:1,unit:'packet',rate:60,monthly:false,status:'ok'},
-  {id:'p_mirch',name:'Lal Mirch',cat:'grocery',qty:250,unit:'gram',rate:350,monthly:false,status:'ok'},
-  {id:'p_haldi',name:'Haldi',cat:'grocery',qty:250,unit:'gram',rate:300,monthly:false,status:'ok'},
-  {id:'p_dchana',name:'Daal Chana',cat:'grocery',qty:2,unit:'kg',rate:320,monthly:true,status:'ok'},
-  {id:'p_dmasoor',name:'Daal Masoor',cat:'grocery',qty:2,unit:'kg',rate:340,monthly:false,status:'ok'},
-  {id:'p_dmoong',name:'Daal Moong',cat:'grocery',qty:1,unit:'kg',rate:330,monthly:false,status:'ok'},
+  {id:'p_oil',name:'Cooking Oil',cat:'grocery',qty:5,unit:'litre',rate:650,monthly:true,status:'ok'},
+  {id:'p_ghee',name:'Ghee',cat:'grocery',qty:2,unit:'kg',rate:585,monthly:false,status:'ok'},
+  {id:'p_cheeni',name:'Cheeni',cat:'grocery',qty:3,unit:'kg',rate:145,monthly:true,status:'ok'},
+  {id:'p_chai',name:'Chai Patti',cat:'grocery',qty:1,unit:'packet',rate:1830,monthly:true,status:'ok'},
+  {id:'p_namak',name:'Namak',cat:'grocery',qty:1,unit:'packet',rate:110,monthly:false,status:'ok'},
+  {id:'p_mirch',name:'Lal Mirch',cat:'grocery',qty:1,unit:'packet',rate:380,monthly:false,status:'ok'},
+  {id:'p_haldi',name:'Haldi',cat:'grocery',qty:1,unit:'packet',rate:320,monthly:false,status:'ok'},
+  {id:'p_dchana',name:'Daal Chana',cat:'grocery',qty:2,unit:'kg',rate:350,monthly:true,status:'ok'},
+  {id:'p_dmasoor',name:'Daal Masoor',cat:'grocery',qty:2,unit:'kg',rate:380,monthly:false,status:'ok'},
+  {id:'p_dmoong',name:'Daal Moong',cat:'grocery',qty:1,unit:'kg',rate:365,monthly:false,status:'ok'},
   {id:'p_besan',name:'Besan',cat:'grocery',qty:1,unit:'kg',rate:320,monthly:false,status:'ok'},
-  {id:'p_doodh',name:'Doodh',cat:'milk',qty:2,unit:'litre',rate:220,monthly:false,status:'ok'},
-  {id:'p_anda',name:'Anda',cat:'grocery',qty:2,unit:'dozen',rate:320,monthly:false,status:'ok'},
-  {id:'p_pani',name:'Drinking Water',cat:'water',qty:4,unit:'gallon',rate:100,monthly:false,status:'ok'},
-  {id:'p_surf',name:'Surf / Detergent',cat:'grocery',qty:2,unit:'kg',rate:550,monthly:true,status:'ok'},
-  {id:'p_bartan',name:'Dishwash Liquid',cat:'grocery',qty:1,unit:'bottle',rate:320,monthly:false,status:'ok'},
-  {id:'p_sabun',name:'Sabun / Soap',cat:'personal',qty:4,unit:'piece',rate:140,monthly:true,status:'ok'},
-  {id:'p_shampoo',name:'Shampoo',cat:'personal',qty:1,unit:'bottle',rate:850,monthly:false,status:'ok'},
-  {id:'p_paste',name:'Toothpaste',cat:'personal',qty:2,unit:'piece',rate:280,monthly:false,status:'ok'},
-  {id:'p_tissue',name:'Tissue Box',cat:'grocery',qty:2,unit:'box',rate:220,monthly:false,status:'ok'}
+  {id:'p_doodh',name:'Doodh',cat:'milk',qty:2,unit:'litre',rate:230,monthly:false,status:'ok'},
+  {id:'p_anda',name:'Anda',cat:'grocery',qty:2,unit:'dozen',rate:305,monthly:false,status:'ok'},
+  {id:'p_pani',name:'Drinking Water',cat:'water',qty:4,unit:'gallon',rate:120,monthly:false,status:'ok'},
+  {id:'p_surf',name:'Surf / Detergent',cat:'grocery',qty:2,unit:'kg',rate:699,monthly:true,status:'ok'},
+  {id:'p_bartan',name:'Dishwash Liquid',cat:'grocery',qty:1,unit:'bottle',rate:420,monthly:false,status:'ok'},
+  {id:'p_sabun',name:'Sabun / Soap',cat:'personal',qty:4,unit:'piece',rate:150,monthly:true,status:'ok'},
+  {id:'p_shampoo',name:'Shampoo',cat:'personal',qty:1,unit:'bottle',rate:750,monthly:false,status:'ok'},
+  {id:'p_paste',name:'Toothpaste',cat:'personal',qty:2,unit:'piece',rate:320,monthly:false,status:'ok'},
+  {id:'p_tissue',name:'Tissue Box',cat:'grocery',qty:2,unit:'box',rate:250,monthly:false,status:'ok'},
+  {id:'p_pads',name:'Sanitary Pads',cat:'hygiene',qty:2,unit:'packet',rate:0,monthly:false,status:'ok'},
+  {id:'p_hairrm',name:'Hair Removal Cream / Strips',cat:'hygiene',qty:1,unit:'tube',rate:0,monthly:false,status:'ok'},
+  {id:'p_perfume',name:'Perfume / Body Spray',cat:'hygiene',qty:1,unit:'bottle',rate:0,monthly:false,status:'ok'},
+  {id:'p_handwash',name:'Hand Wash',cat:'hygiene',qty:1,unit:'bottle',rate:0,monthly:false,status:'ok'}
+];
+
+const MARKET_RATES=[
+  ['Atta (Chakki / 20kg avg)','Rs 110–130 / kg (Branded Rs 210–230)','PBS SPI / Retail Market'],
+  ['Chawal (Basmati Super)','Rs 280–450 / kg (Tota Rs 160–220)','PBS SPI / Local Retail'],
+  ['Cooking Oil (Dalda/Branded)','Rs 645–775 / litre','Naheed.pk / PBS SPI'],
+  ['Ghee (Habib Banaspati)','Rs 585 / kg','Metro-Online.pk / PBS SPI'],
+  ['Cheeni (Sugar)','Rs 140–190 / kg (SPI avg ~140)','PBS SPI / Retail Market'],
+  ['Chai Patti (Tapal Danedar)','Rs 1,810–1,850 (900g) · Rs 930–950 (450g)','Metro-Online.pk / Naheed.pk'],
+  ['Namak (National 800g)','Rs 100–150 / pack','Naheed.pk / Retail'],
+  ['Lal Mirch (200g pack)','Rs 350–420 / pack','Naheed.pk'],
+  ['Haldi (200g pack)','Rs 280–370 / pack','Naheed.pk'],
+  ['Daal Chana','Rs 320–380 / kg','PBS SPI / Retail'],
+  ['Daal Masoor','Rs 360–400 / kg','PBS SPI / Retail'],
+  ['Daal Moong (Washed)','Rs 340–390 / kg','PBS SPI / Retail'],
+  ['Besan (Gram Flour)','Rs 280–350 / kg','Naheed.pk / Retail'],
+  ['Doodh (Fresh Loose Milk)','Rs 210–250 / litre','Lahore/Karachi Retail & PBS'],
+  ['Anda (Farm Eggs)','Rs 295–315 / dozen','PBS SPI / Retail'],
+  ['Drinking Water (19L Refill)','Rs 100–150 (Local) · Rs 460–500 (Nestle)','GrocerApp / Local Plant'],
+  ['Surf Excel (1kg)','Rs 650–780 / kg','Naheed.pk'],
+  ['Vim Dishwash Liquid (500ml)','Rs 395–450 / bottle','Metro-Online.pk / Naheed.pk'],
+  ['Lux Soap (100–130g)','Rs 130–170 / bar','Naheed.pk / Metro-Online.pk'],
+  ['Sunsilk Shampoo (340–400ml)','Rs 550–850 / bottle','Naheed.pk / Metro-Online.pk'],
+  ['Colgate Toothpaste','Rs 250–450 / tube','Naheed.pk / Metro-Online.pk'],
+  ['Tissue Box (Rose Petal/Elite)','Rs 150–350 / box','Naheed.pk / Metro-Online.pk'],
+  ['Aloo (Potatoes)','Rs 60–85 / kg','PSBA / Sabzi Mandi'],
+  ['Pyaz (Onions)','Rs 130–185 / kg','PBS SPI / Sabzi Mandi'],
+  ['Tamatar (Tomatoes)','Rs 90–160 / kg','PSBA / Sabzi Mandi'],
+  ['Lehsan (Garlic)','Rs 350–420 / kg','AMIS Punjab / Mandi'],
+  ['Adrak (Ginger)','Rs 750–850 / kg','Sabzi Mandi Retail'],
+  ['Hari Mirch (Green Chilli)','Rs 200–250 / kg','Sabzi Mandi Retail'],
+  ['Gobi / Palak','Gobi Rs 80–120/kg · Palak Rs 50–70/kg','AMIS / Sabzi Market'],
+  ['Kela (Banana)','Rs 120–180 / dozen','Sabzi & Fruit Mandi'],
+  ['Seb / Anar / Amrood','Seb Rs 200–400 · Anar Rs 250–450 · Amrood Rs 150–250/kg','AMIS / Fruit Mandi'],
+  ['Malta / Kinnow','Rs 150–250 / dozen','Fruit Mandi']
 ];
 
 const SUG={
@@ -875,8 +1051,23 @@ const SUG={
   fruit:['Kela','Seb','Aam','Angoor','Santra','Anar','Tarbooz','Amrood'],
   milk:['Doodh','Dahi','Lassi','Cream','Makhan'],
   water:['Pani bottle','Pani gallon','Water tanker'],
-  crock:['Plate','Glass','Cup','Chamach','Dega','Patila','Tawa','Jug','Karahi']
+  crock:['Plate','Glass','Cup','Chamach','Dega','Patila','Tawa','Jug','Karahi'],
+  hygiene:['Sanitary Pads','Perfume / Body Spray','Deodorant / Roll-On','Hair Removal Cream','Razor / Wax Strips','Hand Wash','Hand Sanitizer','Face Wash','Mouthwash','Intimate Wash','Wet Wipes','Cotton Buds','Toilet Paper / Roll','Talcum Powder']
 };
+
+const HYGIENE_BRANDS=[
+  ['Sanitary Pads','Always (Ultra/Maxi) · Butterfly Breathable · Molped','packet'],
+  ['Perfume / Body Spray','J. (Janan / Zarar) · Bonanza · Saeed Ghani · Fogg / Axe','bottle'],
+  ['Deodorant / Roll-On','Nivea 48h · Dove · Rexona','piece'],
+  ['Hair Removal Cream','Veet (Silk & Fresh) · Nair · EU Cream','tube'],
+  ['Razor / Wax Strips','Gillette Venus (Women) · Gillette Mach3 · Veet Wax Strips · Tinkle','packet'],
+  ['Hand Wash & Sanitizer','Dettol · Lifebuoy · Safeguard','bottle'],
+  ['Face Wash','Garnier · Pond’s · Clean & Clear · CeraVe','tube'],
+  ['Mouthwash','Listerine · Colgate Plax','bottle'],
+  ['Intimate Wash','Femfresh · Sebamed','bottle'],
+  ['Wet Wipes & Cotton Buds','Rose Petal · Mothercare · Johnson’s','packet'],
+  ['Toilet Paper / Roll','Rose Petal · Elite','packet']
+];
 
 // ---------- STATE & STORAGE ----------
 let S={x:[],i:[],u:[],b:0,bAt:0,p:[],pInit:false,partners:['Husband','Wife'],partnersAt:0,del:{}};
@@ -893,6 +1084,20 @@ function loadState(){
     if(!S.pInit&&(!S.p||!S.p.length)){
       S.p=DEFAULT_PANTRY.map(x=>Object.assign({},x,{statusAt:0,statusBy:'',updatedAt:1}));
       S.pInit=true;
+    }else if(Array.isArray(S.p)){
+      // Fix legacy unit-rate multipliers (Atta per-bag & spices per-gram)
+      S.p.forEach(p=>{
+        if(p.id==='p_atta'&&p.unit==='kg'&&p.rate===2800){p.rate=120;p.updatedAt=Date.now()}
+        if(p.id==='p_mirch'&&p.unit==='gram'&&p.qty===250&&p.rate===350){p.qty=1;p.unit='packet';p.rate=380;p.updatedAt=Date.now()}
+        if(p.id==='p_haldi'&&p.unit==='gram'&&p.qty===250&&p.rate===300){p.qty=1;p.unit='packet';p.rate=320;p.updatedAt=Date.now()}
+      });
+      // Add new Hygiene pantry items for existing users if not deleted
+      ['p_pads','p_hairrm','p_perfume','p_handwash'].forEach(hid=>{
+        if(!S.del[hid]&&!S.p.some(p=>p.id===hid)){
+          const def=DEFAULT_PANTRY.find(x=>x.id===hid);
+          if(def)S.p.push(Object.assign({},def,{statusAt:0,statusBy:'',updatedAt:1}));
+        }
+      });
     }
   }catch(e){}
   try{
@@ -1264,6 +1469,87 @@ function grp(a,key,val){
   return Object.entries(m).sort((a,b)=>b[1]-a[1]);
 }
 
+// ---------- MINI ROBOT (MUNSHIBOT) ----------
+let botTipIdx=-1, botToastTimer=null;
+function botSvg(mood){
+  const eyeCol=mood==='warn'?'#fbbf24':mood==='alert'?'#ff6b78':'#4ade80';
+  const mouth=mood==='warn'||mood==='alert'
+    ?'<path d="M23 41 Q30 37 37 41" stroke="#e2f5ee" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+    :mood==='cool'
+      ?'<path d="M22 39 Q30 45 38 39" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" fill="none"/>'
+      :'<path d="M23 39 Q30 44 37 39" stroke="#e2f5ee" stroke-width="2.4" stroke-linecap="round" fill="none"/>';
+  return `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="30" y1="6" x2="30" y2="14" stroke="#0d7a5f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="30" cy="5.5" r="3.5" fill="${eyeCol}"/>
+    <rect x="11" y="26" width="5" height="12" rx="2.5" fill="#08523f"/>
+    <rect x="44" y="26" width="5" height="12" rx="2.5" fill="#08523f"/>
+    <rect x="14" y="14" width="32" height="34" rx="11" fill="#0d7a5f" stroke="#08523f" stroke-width="2"/>
+    <rect x="18.5" y="20" width="23" height="14" rx="6" fill="#092920"/>
+    <circle class="bot-eye" cx="24.5" cy="27" r="2.7" fill="${eyeCol}"/>
+    <circle class="bot-eye" cx="35.5" cy="27" r="2.7" fill="${eyeCol}"/>
+    ${mouth}
+    <rect x="22" y="49" width="16" height="5" rx="2.5" fill="#08523f"/>
+  </svg>`;
+}
+
+function getBotStatus(){
+  const X=mx(), K=sum(X.map(x=>x.t)), N=sum(mi().map(x=>x.amt)), B=S.b;
+  const {buy}=getRashanLists();
+  const lic=getLicStatus();
+  if(botTipIdx>=0){
+    const tips=L().botTips||[];
+    return{mood:'cool',msg:tips[botTipIdx%tips.length]||t('botGood')};
+  }
+  if(lic.kind==='trial'&&lic.daysLeft<=3)return{mood:'warn',msg:t('botTrialLow',{d:lic.daysLeft})};
+  if((B>0&&K>B)||(N>0&&K>N))return{mood:'alert',msg:t('botOver')};
+  if(K>0&&N===0)return{mood:'warn',msg:t('botNoIncome')};
+  if(N>0&&((N-K)/N)>=0.3)return{mood:'cool',msg:t('botHighSave',{pct:Math.round((N-K)/N*100)})};
+  if(buy.length>=3)return{mood:'warn',msg:t('botRashan',{n:buy.length})};
+  return{mood:'happy',msg:t('botGood')};
+}
+
+function botToast(msg){
+  document.querySelectorAll('.bot-toast').forEach(el=>el.remove());
+  clearTimeout(botToastTimer);
+  const el=document.createElement('div');
+  el.className='bot-toast';
+  el.innerHTML=`<div style="width:28px;height:28px;flex:none">${botSvg('cool')}</div><span>${esc(msg)}</span>`;
+  el.onclick=()=>el.remove();
+  document.body.appendChild(el);
+  botToastTimer=setTimeout(()=>el.remove(),2600);
+}
+
+function openBotModal(){
+  const X=mx(), K=sum(X.map(x=>x.t)), N=sum(mi().map(x=>x.amt)), bal=N-K;
+  const {buy}=getRashanLists();
+  const topCat=grp(X,x=>x.cat,x=>x.t)[0];
+  const topName=topCat?`${catInfo(topCat[0]).i} ${catInfo(topCat[0]).n} (${rs(topCat[1])})`:'—';
+  const st=getBotStatus();
+  const tips=L().botTips||[];
+  let idx=Math.floor(Math.random()*Math.max(1,tips.length));
+
+  const m=modal(t('botModalTitle'),`
+    <div style="text-align:center;padding:8px 0">
+      <div style="width:78px;height:78px;margin:0 auto 8px">${botSvg(st.mood)}</div>
+      <div style="font-weight:700;font-size:15px">${esc(st.msg)}</div>
+    </div>
+    <div class="rw" style="margin-top:10px">
+      <div class="row" style="padding:4px 0"><span class="mu">${t('savings')}</span><b class="${bal<0?'up':'dn'}">${bal<0?'-':''}${rs(Math.abs(bal))}</b></div>
+      <div class="row" style="padding:4px 0"><span class="mu">${t('whereMoneyWent')}</span><b>${esc(topName)}</b></div>
+      <div class="row" style="padding:4px 0"><span class="mu">${t('nav.r')}</span><b>${buy.length}</b></div>
+    </div>
+    <div class="pay-box" style="margin-top:12px">
+      <b style="color:var(--pr)">${t('botNextTip')}</b>
+      <div id="botTipTxt" style="margin-top:6px;font-size:14px;line-height:1.5">${esc(tips[idx]||'')}</div>
+    </div>
+    <button type="button" class="btn w" id="botRandBtn">${t('botNextTip')} 🎲</button>
+  `);
+  m.querySelector('#botRandBtn').onclick=()=>{
+    idx=(idx+1)%Math.max(1,tips.length);
+    m.querySelector('#botTipTxt').textContent=tips[idx]||'';
+  };
+}
+
 // ---------- HOME VIEW ----------
 function vHome(){
   const X=mx(), K=sum(X.map(x=>x.t)), N=sum(mi().map(x=>x.amt)), bal=N-K, B=S.b;
@@ -1289,6 +1575,7 @@ function vHome(){
   const licBar=lic.kind==='pro'
     ?`<div class="trial-bar" id="trialBar"><span>${t('proBadge',{date:lic.expDate})}</span><span class="trial-pill">PRO</span></div>`
     :`<div class="trial-bar ${lic.kind==='expired'?'warn-b':''}" id="trialBar"><span>${lic.kind==='expired'?t('licExpiredBanner'):t('trialBanner',{d:lic.daysLeft})}</span><span class="trial-pill">${lic.kind==='expired'?'LOCKED':'Rs 500'}</span></div>`;
+  const bot=getBotStatus();
 
   return `
   ${licBar}
@@ -1302,6 +1589,20 @@ function vHome(){
     </div>
     ${B?`<div class="bar" style="background:rgba(255,255,255,.25);margin-top:12px"><i style="width:${Math.min(100,K/B*100)}%;background:${K>B?'#ff9a9a':'#fff'}"></i></div><div class="mu">${t('budgetTxt')} ${rs(B)} · ${K>B?rs(K-B)+' '+t('overBy'):rs(B-K)+' '+t('left')}</div>`:''}
     <div style="margin-top:8px"><a class="mu" id="setB" style="text-decoration:underline;cursor:pointer">${B?t('changeBudget'):t('setBudget')}</a></div>
+  </div>
+
+  <div class="bot-card">
+    <div class="bot-avatar" id="botAvatar" title="${esc(t('botName'))}">${botSvg(bot.mood)}</div>
+    <div class="bot-body">
+      <div class="bot-head">
+        <span class="bot-name">🤖 ${esc(t('botName'))} · <span style="opacity:.75;font-weight:600">${esc(t('botTag'))}</span></span>
+      </div>
+      <div class="bot-msg" id="botMsg">${esc(bot.msg)}</div>
+      <div class="bot-acts">
+        <button type="button" class="bot-btn" id="botNextBtn">${t('botNextTip')}</button>
+        <button type="button" class="bot-btn" id="botCheckBtn">${t('botCheckup')}</button>
+      </div>
+    </div>
   </div>
 
   ${buy.length?`<div class="alert-banner" id="goRashan"><div><b>🛒 ${t('rashanAlertTitle')} (${buy.length})</b><div class="mu">${t('rashanAlertSub',{out:outCnt,low:lowCnt})}</div></div><span>➜</span></div>`:''}
@@ -1404,20 +1705,67 @@ function vRashan(){
     body=`
     <div class="card">
       <div class="row">
-        <div><div class="mu">${t('estCost')}</div><div class="big warn">${rs(est)}</div></div>
-        <button type="button" class="btn g sm" id="shareRashanBtn">${t('shareWa')}</button>
+        <div><div class="mu">${t('estCost')}</div><div class="big warn" id="buyEstTxt">${rs(est)}</div></div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn sm" id="waRashanBtn">${t('sendWaBtn')}</button>
+          <button type="button" class="btn g sm" id="shareRashanBtn">${t('shareWa')}</button>
+        </div>
       </div>
+      <button type="button" class="btn g w sm" id="goPickBtn" style="margin-top:9px">${t('goPickBtn')}</button>
     </div>
     <div class="card">
       ${list.map(x=>`<div class="chk-row">
-        <input type="checkbox" class="rbuy-chk" data-pid="${x.id}" checked>
+        <input type="checkbox" class="rbuy-chk" data-pid="${x.id}" data-subtot="${Math.round((+x.qty||1)*(+x.rate||0))}" checked>
         <div class="m" style="flex:1;min-width:0;cursor:pointer" data-editp="${x.id}">
           <b>${esc(x.name)} <span class="tag ${x.reason==='out'?'rd':x.reason==='low'?'am':''}">${x.reason==='out'?t('stOut'):x.reason==='low'?t('stLow'):t('alwaysMonthly')}</span></b>
-          <div class="mu">${x.qty} ${esc(unitLabel(x.unit))}${x.rate?` · ~${rs((+x.qty||1)*(+x.rate||0))}`:''}${x.statusBy?` · ${t('reportedBy',{who:esc(x.statusBy)})}`:''}</div>
+          <div class="mu">${x.qty} ${esc(unitLabel(x.unit))}${x.rate?` × ${rs(x.rate)} = <b>${rs((+x.qty||1)*(+x.rate||0))}</b>`:''}${x.statusBy?` · ${t('reportedBy',{who:esc(x.statusBy)})}`:''}</div>
         </div>
         ${statusBtns(x)}
       </div>`).join('')||`<div class="empty">${t('toBuyEmpty')}</div>`}
       ${list.length?`<button type="button" class="btn w" id="checkoutRashan" style="margin-top:12px">${t('buyFromSelected',{n:list.length})}</button>`:''}
+    </div>`;
+  }else if(rsub==='pick'){
+    const buyIds=new Set(buy.map(x=>x.id));
+    const allSorted=(S.p||[]).slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).filter(match);
+    body=`
+    <div class="card">
+      <b style="color:var(--pr);font-size:13.5px">${t('quickAddTitle2')}</b>
+      <div style="margin-top:8px">
+        <input class="search-in" id="qaName" placeholder="${esc(t('itemNamePh'))}" autocomplete="off">
+        <div class="three" style="margin-top:6px">
+          <input class="search-in" id="qaQty" type="number" inputmode="decimal" step="any" value="1" placeholder="${esc(t('qtyLbl'))}">
+          <select class="search-in" id="qaUnit">${UNIT_KEYS.map(u=>`<option value="${u}">${esc(unitLabel(u))}</option>`).join('')}</select>
+          <input class="search-in" id="qaRate" type="number" inputmode="decimal" step="any" placeholder="${esc(t('rateShort'))}">
+        </div>
+        <button type="button" class="btn w sm" id="qaAdd" style="margin-top:8px">${t('quickAddBtn')}</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="mu">${t('pickedSummary',{n:buy.length})}</div>
+          <div class="big warn">${rs(est)}</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
+          <button type="button" class="btn sm" id="waRashanBtn">${t('sendWaBtn')}</button>
+          <button type="button" class="btn g sm" id="shareRashanBtn">${t('shareWa')}</button>
+          ${buy.length?`<button type="button" class="btn d sm" id="clearRashanPick">${t('clearPickBtn')}</button>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      ${allSorted.map(x=>{
+        const chk=buyIds.has(x.id);
+        const lineEst=(+x.qty||1)*(+x.rate||0);
+        return `<div class="chk-row">
+          <input type="checkbox" class="rpick-chk" data-pid="${x.id}" ${chk?'checked':''}>
+          <div class="m" style="flex:1;min-width:0;cursor:pointer" data-editp="${x.id}">
+            <b>${esc(x.name)}</b>
+            <div class="mu">${x.qty} ${esc(unitLabel(x.unit))}${x.rate?` × ${rs(x.rate)} = <b class="dn">${rs(lineEst)}</b>`:' · (tap to set rate)'}</div>
+          </div>
+          <button type="button" class="btn g sm" data-editp="${x.id}">✏️</button>
+        </div>`;
+      }).join('')||`<div class="empty">${t('availEmpty')}</div>`}
     </div>`;
   }else if(rsub==='avail'){
     const list=avail.filter(match);
@@ -1449,10 +1797,13 @@ function vRashan(){
 
   return `
   <div class="card" style="background:var(--pr2);border-color:transparent">
-    <b style="color:var(--pr)">${t('rashanAutoTitle')}</b>
-    <div class="mu" style="margin-top:3px">${t('rashanSub')}</div>
+    <div class="row">
+      <div><b style="color:var(--pr)">${t('rashanAutoTitle')}</b><div class="mu" style="margin-top:3px">${t('rashanSub')}</div></div>
+    </div>
+    <button type="button" class="btn g sm" id="mktRatesBtn" style="margin-top:9px">${t('mktRatesBtn')}</button>
   </div>
   <div class="seg">
+    <button type="button" class="btn ${rsub==='pick'?'':'g'}" data-rsub="pick">${t('pickTab')}</button>
     <button type="button" class="btn ${rsub==='buy'?'':'g'}" data-rsub="buy">${t('toBuyTab',{n:buy.length})}</button>
     <button type="button" class="btn ${rsub==='avail'?'':'g'}" data-rsub="avail">${t('availTab',{n:avail.length})}</button>
     <button type="button" class="btn ${rsub==='stock'?'':'g'}" data-rsub="stock">${t('stockTab',{n:(S.p||[]).length})}</button>
@@ -1500,6 +1851,15 @@ function wireViewEvents(){
   const ib=m.querySelector('#installAppBtn');if(ib)ib.onclick=triggerInstall;
   const tb=m.querySelector('#trialBar');if(tb)tb.onclick=()=>openLicenseModal(getLicStatus().kind==='expired');
   const ol=m.querySelector('#openLicBtn');if(ol)ol.onclick=()=>openLicenseModal(getLicStatus().kind==='expired');
+  const ba=m.querySelector('#botAvatar');if(ba)ba.onclick=openBotModal;
+  const bc=m.querySelector('#botCheckBtn');if(bc)bc.onclick=openBotModal;
+  const bn=m.querySelector('#botNextBtn');
+  if(bn)bn.onclick=()=>{
+    botTipIdx=(botTipIdx+1)%(L().botTips||['']).length;
+    const msgEl=m.querySelector('#botMsg');
+    if(msgEl)msgEl.textContent=getBotStatus().msg;
+    if(ba){ba.classList.remove('pop');void ba.offsetWidth;ba.classList.add('pop')}
+  };
 
   m.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{fc=b.dataset.fc;render()});
   m.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{fp=b.dataset.fp;render()});
@@ -1510,6 +1870,7 @@ function wireViewEvents(){
   m.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>pay(b.dataset.pay));
 
   // Rashan events
+  const mk=m.querySelector('#mktRatesBtn');if(mk)mk.onclick=openMarketRatesModal;
   m.querySelectorAll('[data-rsub]').forEach(b=>b.onclick=()=>{rsub=b.dataset.rsub;render()});
   m.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{rf=b.dataset.rf;render()});
   const rsrch=m.querySelector('#rSearch');
@@ -1523,16 +1884,47 @@ function wireViewEvents(){
     save();render();
   });
   m.querySelectorAll('[data-editp]').forEach(el=>el.onclick=()=>openPantryItem(el.dataset.editp));
-  const shb=m.querySelector('#shareRashanBtn');if(shb)shb.onclick=shareRashanList;
+  const gp=m.querySelector('#goPickBtn');if(gp)gp.onclick=()=>{rsub='pick';render()};
+  const shb=m.querySelector('#shareRashanBtn');if(shb)shb.onclick=()=>shareRashanList(false);
+  const wab=m.querySelector('#waRashanBtn');if(wab)wab.onclick=()=>shareRashanList(true);
+  const clp=m.querySelector('#clearRashanPick');
+  if(clp)clp.onclick=()=>{
+    (S.p||[]).forEach(p=>{if(p.status!=='ok'){p.status='ok';p.statusBy=DEV.me;p.statusAt=Date.now();p.updatedAt=Date.now()}});
+    save();render();
+  };
+  m.querySelectorAll('.rpick-chk').forEach(c=>c.onchange=()=>{
+    const p=(S.p||[]).find(z=>z.id===c.dataset.pid);if(!p)return;
+    p.status=c.checked?'out':'ok';p.statusBy=DEV.me;p.statusAt=Date.now();p.updatedAt=Date.now();
+    save();render();
+  });
+  const qadd=m.querySelector('#qaAdd');
+  if(qadd)qadd.onclick=()=>{
+    const name=(m.querySelector('#qaName').value||'').trim();
+    if(!name){alert(t('reqFields'));return}
+    const qty=+m.querySelector('#qaQty').value||1;
+    const unit=m.querySelector('#qaUnit').value||'packet';
+    const rate=+m.querySelector('#qaRate').value||0;
+    const now=Date.now();
+    const existing=(S.p||[]).find(z=>(z.name||'').trim().toLowerCase()===name.toLowerCase());
+    if(existing){
+      existing.qty=qty;existing.unit=unit;if(rate>0)existing.rate=rate;
+      existing.status='out';existing.statusBy=DEV.me;existing.statusAt=now;existing.updatedAt=now;
+    }else{
+      S.p.push({id:uid(),name,cat:'grocery',qty,unit,rate,monthly:false,status:'out',statusBy:DEV.me,statusAt:now,updatedAt:now});
+    }
+    save();render();botToast(t('botSaved'));
+  };
   const ckb=m.querySelector('#checkoutRashan');
   if(ckb)ckb.onclick=()=>{
     const ids=[...m.querySelectorAll('.rbuy-chk:checked')].map(c=>c.dataset.pid);
     if(ids.length)openRashanCheckout(ids);
   };
   m.querySelectorAll('.rbuy-chk').forEach(c=>c.onchange=()=>{
-    const cnt=m.querySelectorAll('.rbuy-chk:checked').length;
+    const checked=[...m.querySelectorAll('.rbuy-chk:checked')];
     const btn=m.querySelector('#checkoutRashan');
-    if(btn){btn.textContent=t('buyFromSelected',{n:cnt});btn.disabled=!cnt}
+    if(btn){btn.textContent=t('buyFromSelected',{n:checked.length});btn.disabled=!checked.length}
+    const estEl=m.querySelector('#buyEstTxt');
+    if(estEl)estEl.textContent=rs(sum(checked.map(el=>+el.dataset.subtot||0)));
   });
 }
 
@@ -1611,7 +2003,7 @@ function wire(m,id,tKey,o,build,must,calc){
     else S[tKey]=S[tKey].map(x=>x.id===id?r:x);
     if(tKey==='x'&&r.item)syncPurchaseToPantry(r.item,r.qty,r.unit,r.rate||r.t);
     if(tKey!=='u'&&r.date)month=r.date.slice(0,7);
-    save();m.remove();render();
+    save();m.remove();render();botToast(t('botSaved'));
   };
   if(id)m.querySelector('#dl').onclick=()=>{
     if(confirm(t('delConfirm'))){
@@ -1628,7 +2020,8 @@ function openX(k,id){
   const shops=S.x.map(x=>x.shop);
   let f=(c.m==='i'&&!id?`<button type="button" class="btn g w" id="bk" style="margin-top:10px;font-size:14.5px">${t('bulkItemBtn')}</button>`:'')+inp('date',t('dateLbl'),o.date||today(),'type="date"');
   if(c.m==='i'){
-    f+=inp('item',t('itemName'),o.item||c.d||'','autocomplete="off" placeholder="'+(c.ph||'')+'"')+'<div class="sg"></div>'
+    const hygGuide=k==='hygiene'?`<details class="guide" style="margin-top:8px"><summary>${t('hygGuideTitle')}</summary><div style="margin-top:8px">${HYGIENE_BRANDS.map(([nm,br,un],idx)=>`<div class="item" style="padding:7px 0;cursor:pointer" data-hyg="${idx}"><div class="m"><b>${esc(nm)}</b><div class="mu">✨ ${esc(br)}</div></div><span class="tag">${esc(unitLabel(un))}</span></div>`).join('')}</div></details>`:'';
+    f+=inp('item',t('itemName'),o.item||c.d||'','autocomplete="off" placeholder="'+(c.ph||'')+'"')+'<div class="sg"></div>'+hygGuide
       +`<div class="two">${num('qty',t('qtyLbl'),o.qty||1)}${sel('unit',t('unitLbl'),o.unit||c.u,UNIT_KEYS.map(u=>[u,unitLabel(u)]))}</div>`
       +num('rate',t('rateLbl'),o.rate)
       +inp('shop',t('shopLbl'),o.shop||'','list="ds" placeholder="'+esc(t('shopSinglePh'))+'"')
@@ -1651,6 +2044,13 @@ function openX(k,id){
       const r=m.querySelector('[name=rate]');if(s.rate&&!r.value)r.value=s.rate;
       const sh=m.querySelector('[name=shop]');if(s.shop&&!sh.value)sh.value=s.shop;
       m.dispatchEvent(new Event('input'));m.querySelector('[name=qty]').select();
+    });
+    m.querySelectorAll('[data-hyg]').forEach(el=>el.onclick=()=>{
+      const[nm,,un]=HYGIENE_BRANDS[el.dataset.hyg];
+      m.querySelector('[name=item]').value=nm;
+      if(un)m.querySelector('[name=unit]').value=un;
+      const gd=m.querySelector('details.guide');if(gd)gd.open=false;
+      m.querySelector('[name=rate]').focus();
     });
   }else if(c.dl){
     attachQuickChips(m,m.querySelector('[name=item]'),m.querySelector('.sg'),c.dl);
@@ -1738,6 +2138,29 @@ function picker(){
   m.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{m.remove();openX(b.dataset.k)});
 }
 
+function openMarketRatesModal(){
+  modal(t('mktRatesTitle'),`
+    <div class="mu" style="margin:6px 0 10px">${t('mktRatesSub')}</div>
+    <input class="search-in" id="mktSrch" placeholder="${esc(t('searchPh'))}" style="margin-bottom:8px">
+    <div id="mktList">${MARKET_RATES.map(([nm,rt,src])=>`
+      <div class="item" style="padding:9px 0">
+        <div class="m"><b>${esc(nm)}</b><div class="mu">🌐 ${esc(src)}</div></div>
+        <div class="amt dn" style="font-size:12.5px;text-align:end;white-space:normal;max-width:46%">${esc(rt)}</div>
+      </div>`).join('')}
+    </div>
+  `);
+  const s=$('#mktSrch');
+  if(s)s.oninput=()=>{
+    const q=s.value.trim().toLowerCase();
+    const rows=MARKET_RATES.filter(([nm,rt,src])=>!q||(nm+' '+rt+' '+src).toLowerCase().includes(q));
+    $('#mktList').innerHTML=rows.map(([nm,rt,src])=>`
+      <div class="item" style="padding:9px 0">
+        <div class="m"><b>${esc(nm)}</b><div class="mu">🌐 ${esc(src)}</div></div>
+        <div class="amt dn" style="font-size:12.5px;text-align:end;white-space:normal;max-width:46%">${esc(rt)}</div>
+      </div>`).join('')||`<div class="empty">${esc(t('availEmpty'))}</div>`;
+  };
+}
+
 // ---------- RASHAN ITEM & CHECKOUT MODALS ----------
 function openPantryItem(id){
   const o=id?S.p.find(x=>x.id===id):{cat:'grocery',qty:1,unit:'kg',rate:0,status:'out',monthly:false};
@@ -1813,11 +2236,28 @@ function openRashanCheckout(ids){
   };
 }
 
-function shareRashanList(){
-  const {buy}=getRashanLists();if(!buy.length)return;
-  const lines=buy.map((x,i)=>`${i+1}. ${x.name} — ${x.qty} ${unitLabel(x.unit)}${x.reason==='out'?' ('+t('stOut')+')':''}`);
-  const txt=`🛒 *${t('rashanAutoTitle')}*\n${lines.join('\n')}`;
+function shareRashanList(viaWa){
+  const {buy}=getRashanLists();
+  let list=buy;
+  if(rsub==='buy'){
+    const checkedIds=new Set([...document.querySelectorAll('.rbuy-chk:checked')].map(c=>c.dataset.pid));
+    if(document.querySelectorAll('.rbuy-chk').length)list=buy.filter(x=>checkedIds.has(x.id));
+  }
+  if(!list.length){alert(t('toBuyEmpty'));return}
+  let total=0;
+  const lines=list.map((x,i)=>{
+    const qty=+x.qty||1, rate=+x.rate||0, sub=qty*rate;
+    total+=sub;
+    const ratePart=rate>0?` × ${rs(rate)} = *${rs(sub)}*`:'';
+    return `${i+1}. ${x.name} — ${qty} ${unitLabel(x.unit)}${ratePart}`;
+  });
+  const mLab=new Date(month+'-01T00:00').toLocaleDateString(DEV.lang==='ur'?'ur-PK':'en-GB',{month:'long',year:'numeric'});
+  const txt=`🛒 *${t('rashanAutoTitle')}* (${mLab})\n\n${lines.join('\n')}${total>0?`\n\n💰 *${t('estCost')}: ${rs(total)}*`:''}`;
   copyText(txt);
+  if(viaWa){
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+    return;
+  }
   if(navigator.share)navigator.share({text:txt}).catch(()=>alert(t('copiedMsg')));
   else alert(t('copiedMsg')+'\n\n'+txt);
 }
@@ -1893,6 +2333,7 @@ function openLicenseModal(locked){
     const res=verifyLicenseKey(val,LIC.devId);
     if(!res.ok){alert(t('keyInvalid'));return}
     LIC.key=val;saveLic();m.remove();render();
+    botToast(t('botProAct'));
     alert(t('keyActivated',{date:fmtYmd(res.expYmd)}));
   };
 }
